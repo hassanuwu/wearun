@@ -1,7 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useState } from "react";
+import { ShoeBoundary } from "@/components/three/ShoeBoundary";
 import { apexRunner } from "@/data/products";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
@@ -17,6 +19,7 @@ const arrow = "size-11 rounded-full border border-white/20 transition-colors hov
 export function ShopScene() {
   const [loaded, setLoaded] = useState(false);
   const [live, setLive] = useState(false);
+  const [failed, setFailed] = useState(false); // no 3D on this device, or it crashed: show a picture instead
   const [step, setStep] = useState(0); // counts on past 5 and below 0, so the circle of shoes never has to rewind
   const shoe = apexRunner[gsap.utils.wrap(0, apexRunner.length, step)];
 
@@ -48,7 +51,23 @@ export function ShopScene() {
         aria-label={`Wearun Apex Runner in ${shoe.color}, in 3D. Drag to spin it.`}
         className="shop-shoe absolute inset-0 cursor-grab active:cursor-grabbing"
       >
-        {loaded && <ShoeCanvas live={live} step={step} />}
+        {failed ? (
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,color-mix(in_srgb,var(--glow)_35%,transparent),transparent_60%)]">
+            <Image
+              src={`/images/apex-${shoe.color.toLowerCase()}.webp`}
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-contain px-4 py-[18vh]"
+            />
+          </div>
+        ) : (
+          loaded && (
+            <ShoeBoundary onFail={() => setFailed(true)}>
+              <ShoeCanvas live={live} step={step} onFail={() => setFailed(true)} />
+            </ShoeBoundary>
+          )
+        )}
       </div>
 
       {/* Clicks pass through the empty parts of this layer to the shoe, so it can be dragged */}

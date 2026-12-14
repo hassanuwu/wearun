@@ -119,9 +119,11 @@ function Carousel({ step }: { step: number }) {
 }
 
 // Draws constantly only while the shoes are on screen (live), to save battery
-export default function ShoeCanvas({ live, step }: { live: boolean; step: number }) {
+export default function ShoeCanvas({ live, step, onFail }: { live: boolean; step: number; onFail: () => void }) {
   return (
     <Canvas
+      // The graphics driver can crash and take the drawing with it
+      onCreated={({ gl }) => gl.domElement.addEventListener("webglcontextlost", onFail)}
       frameloop={live ? "always" : "demand"}
       dpr={[1, 1.75]}
       camera={{ fov: 28, position: [0, 0, 5] }}
