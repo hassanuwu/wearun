@@ -3,7 +3,7 @@
 > Context file for Claude Code. Read fully before writing any code.
 
 ## 1. What we're building
-A premium, animation-rich sneaker storefront for an **original fictional brand** (name TBD), built as a
+A premium, animation-rich sneaker storefront for an **original fictional brand** (Wearun), built as a
 **freelance-style portfolio case study**. Interaction quality inspired by Nike and Apple product pages.
 
 **Goals**
@@ -17,9 +17,9 @@ A premium, animation-rich sneaker storefront for an **original fictional brand**
 - No Nike/Apple logos, names, product photos or copied source code. Copy *interaction patterns* only.
 - No backend until Stage 5 (optional).
 
-## 2. Open decision (ask before Stage 1)
-- **Brand vibe:** dark & cinematic / street & bold / clean & luxury / sport & performance.
-- **Brand name.**
+## 2. Brand (decided)
+- **Vibe:** dark & cinematic.
+- **Name:** Wearun.
 
 ## 3. Tech stack
 | Tool | Role | Notes |
@@ -90,6 +90,6 @@ public/         # images, models/shoe.glb
 ```
 
 ## 10. First session
-1. Ask the open decisions in section 2.
+1. ~~Ask the open decisions~~ (done, see section 2).
 2. Stage 0: scaffold, install, push to GitHub, deploy to Vercel.
 3. Build the Navbar (static) and explain it line by line.
