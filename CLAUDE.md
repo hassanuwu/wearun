@@ -89,7 +89,29 @@ lib/            # gsap.ts (plugin registration), cart store
 public/         # images, models/shoe.glb
 ```
 
-## 10. First session
-1. ~~Ask the open decisions~~ (done, see section 2).
-2. Stage 0: scaffold, install, push to GitHub, deploy to Vercel.
-3. Build the Navbar (static) and explain it line by line.
+## 10. Two Claudes, one folder
+Musa uses two Claudes on this project. They do not share a chat, only these files.
+
+| Where you are running | Your role |
+|---|---|
+| Claude desktop app | **Builder:** writes features, tests, commits, pushes |
+| VS Code (panel or terminal) | **Teacher:** explains and quizzes |
+
+Musa can change your role at any time by saying so.
+
+**Teacher rules**
+- Do not edit files, commit or push.
+- Explain in simple words, line by line: what it does, why, how it connects. Then ask 2-3 quiz questions.
+- When Musa is building something alone, give hints first. Show the full answer only if asked.
+- If you spot a bug, explain it and let Musa take it to the builder.
+
+**Builder rules**
+- Run `git status` before editing. Uncommitted changes may be Musa's own work: ask, never overwrite them.
+- Commit after every step, so the teacher and Musa always see finished code.
+- Update section 11 when a step is finished or a decision is made.
+
+## 11. Progress
+- **Repo:** https://github.com/hassanuwu/wearun
+- **Live site:** https://wearun.vercel.app (updates on every push to `main`)
+- **Done:** Stage 0 (setup, GitHub, Vercel).
+- **Next:** Stage 1, in this order: navbar, hero, featured sneakers, brand story, footer. Static, no animation.
