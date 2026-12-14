@@ -1,7 +1,6 @@
 import gsap from "gsap";
-import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(useGSAP, SplitText);
+gsap.registerPlugin(useGSAP);
 
-export { gsap, SplitText, useGSAP };
+export { gsap, useGSAP };
