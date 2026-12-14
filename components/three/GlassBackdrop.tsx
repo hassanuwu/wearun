@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { CanvasTexture, Color, type ShaderMaterial } from "three";
+import type { Shot } from "@/components/three/techStory";
 import { apex } from "@/lib/lettering";
 
 // Covers the whole canvas, whatever the camera does
@@ -22,6 +23,7 @@ const fragmentShader = /* glsl */ `
   uniform vec3 glow;
   uniform sampler2D name;
   uniform float nameRatio; // width divided by height
+  uniform float nameShow; // 1 = visible, 0 = gone
   uniform float sweep; // where the light passing over the name is, from left (0) to right (1)
 
   float light(vec2 p, vec2 center, vec2 size) {
@@ -57,7 +59,7 @@ const fragmentShader = /* glsl */ `
     float nameWidth = min(aspect * 0.84, 0.44 * nameRatio);
     vec2 n = (p - vec2(aspect * 0.5, 0.89)) / vec2(nameWidth, nameWidth / nameRatio) + vec2(0.5, 1.0);
     float inside = step(0.0, n.x) * step(n.x, 1.0) * step(0.0, n.y) * step(n.y, 1.0); // or the edges smear outwards
-    float letter = texture2D(name, n).r * inside;
+    float letter = texture2D(name, n).r * inside * nameShow;
     float edge = letter * (1.0 - texture2D(name, n + vec2(-0.004, 0.012)).r); // only the rim facing the light
     float beam = (n.x - n.y * 0.12 - sweep) / 0.09;
     vec3 ink = glow * mix(0.3, 1.0, n.y) * (1.0 + glass * rib * 0.5) + 0.02;
@@ -78,6 +80,7 @@ const uniforms = {
   glow: { value: new Color() },
   name: { value: null },
   nameRatio: { value: apex.width / apex.height },
+  nameShow: { value: 1 },
   sweep: { value: -1 },
 };
 
@@ -95,7 +98,7 @@ function drawName() {
   return canvas;
 }
 
-export function GlassBackdrop({ glow }: { glow: string }) {
+export function GlassBackdrop({ glow, shot }: { glow: string; shot: React.RefObject<Shot> }) {
   const material = useRef<ShaderMaterial>(null);
 
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -107,9 +110,10 @@ export function GlassBackdrop({ glow }: { glow: string }) {
   }, []);
 
   useFrame(({ clock, size }, delta) => {
-    const { time, aspect, glow: current, sweep } = material.current!.uniforms;
+    const { time, aspect, glow: current, nameShow, sweep } = material.current!.uniforms;
     time.value = calm ? 0 : clock.elapsedTime;
     sweep.value = calm ? -1 : ((clock.elapsedTime % 6) / 6) * 3 - 0.5; // crosses in 2 seconds, then rests for 4
+    nameShow.value = 1 - shot.current.alone;
     aspect.value = size.width / size.height;
     current.value.lerp(new Color(glow), 1 - Math.exp(-5 * delta)); // glide to the new color
   });

@@ -4,17 +4,15 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState } from "react";
 import { LiquidButton } from "@/components/home/LiquidButton";
+import { TechScene } from "@/components/home/TechScene";
 import { ShoeBoundary } from "@/components/three/ShoeBoundary";
 import { apexRunner } from "@/data/products";
+import { glass } from "@/lib/glass";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { apex } from "@/lib/lettering";
 
 // The 3D code and the shoe are heavy, so they are downloaded separately, and only in the browser
 const ShoeCanvas = dynamic(() => import("@/components/three/ShoeCanvas"), { ssr: false });
-
-// Dark glass: see-through white, a blur of whatever is behind it, and a bright top edge
-const glass =
-  "border border-white/15 bg-white/8 shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_32px_rgb(0_0_0/0.35)] backdrop-blur-xl";
 
 // The last screen of the hero: five colors of the 3D shoe in front of dark glass. Hero.tsx fades it in while you scroll.
 export function ShopScene() {
@@ -32,11 +30,12 @@ export function ShopScene() {
       return;
     }
     // Start downloading the shoe early in the scroll, so it is ready long before its screen
-    ScrollTrigger.create({ trigger: ".hero", start: "15% bottom", once: true, onEnter: () => setLoaded(true) });
+    ScrollTrigger.create({ trigger: ".run", start: "15% bottom", once: true, onEnter: () => setLoaded(true) });
     // Animate it only while its screen is visible
     ScrollTrigger.create({
-      trigger: ".hero",
+      trigger: ".run",
       start: "84% bottom",
+      endTrigger: ".hero",
       end: "bottom top",
       onToggle: (self) => setLive(self.isActive),
     });
@@ -78,7 +77,7 @@ export function ShopScene() {
       </div>
 
       {/* Clicks pass through the empty parts of this layer to the shoe, so it can be dragged */}
-      <div className="pointer-events-none absolute inset-0 *:pointer-events-auto">
+      <div className="shop-ui pointer-events-none absolute inset-0 *:pointer-events-auto">
         {/* The wave pattern the liquid buttons use to bend the background */}
         <svg className="absolute size-0" aria-hidden="true">
           <filter id="liquid">
@@ -111,6 +110,8 @@ export function ShopScene() {
           </a>
         </div>
       </div>
+
+      <TechScene pointers={!failed} />
     </div>
   );
 }

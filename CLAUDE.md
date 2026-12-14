@@ -118,6 +118,8 @@ Musa can change your role at any time by saying so.
 - **Hero (decided: draft 2):** white opening with a W window, a scroll-driven night run through photos, then the shop
   screen: five colors of our own 3D shoe, sliced APEX letters on dark ribbed glass, liquid glass arrow buttons.
   If 3D fails, a picture of the shoe shows instead. Parts of Stages 3 (color switcher) and 4 (3D, scroll story) are done early.
+- **Engineering story (built, after the shop screen):** the same shoe drops to the center and zooms into foam, carbon plate
+  (X-ray), grip and knit. Text and timing: `data/technology.ts`. Camera shots: `components/three/techStory.ts`.
 - **Draft 1** (smoky studio, one shoe) is kept on the branch `draft-1`.
 - **Next:** rest of Stage 1, in this order: featured sneakers, brand story, footer.
 - **Open:** test on a real phone.

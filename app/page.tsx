@@ -1,9 +1,11 @@
 import { Hero } from "@/components/home/Hero";
+import { TechList } from "@/components/home/TechList";
 
 export default function Home() {
   return (
     <main>
       <Hero />
+      <TechList />
     </main>
   );
 }
