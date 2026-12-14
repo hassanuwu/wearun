@@ -4,5 +4,5 @@ export const apexRunner = [
   { color: "Cobalt", tint: "#2c5fe6", glow: "#2f6bff", price: 149 },
   { color: "Ember", tint: "#ea3b24", glow: "#ff2d1a", price: 159 },
   { color: "Pine", tint: "#178257", glow: "#12a86b", price: 149 },
-  { color: "Blackout", tint: "#24272c", glow: "#7f90a8", price: 169 },
+  { color: "Blackout", tint: "#24272c", glow: "#b4c3da", price: 169 },
 ];

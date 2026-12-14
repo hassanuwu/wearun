@@ -70,7 +70,7 @@ function Shoe({ place, ring, active, calm }: { place: number; ring: React.RefObj
 
     spot.current!.position.set(
       Math.sign(offset) * along([0, next, next * 1.5, next * 1.8], distance),
-      height * along([0.07, -0.16, -0.42, -0.6], distance),
+      height * along([0.02, -0.16, -0.42, -0.6], distance),
       -distance * 0.4,
     );
     spot.current!.scale.setScalar(size * along(SCALE, distance));

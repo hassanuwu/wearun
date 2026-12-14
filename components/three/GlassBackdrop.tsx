@@ -1,8 +1,11 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Color, type ShaderMaterial } from "three";
+import { CanvasTexture, Color, type ShaderMaterial } from "three";
+import { display } from "@/lib/fonts";
+
+const NAME = "APEX";
 
 // Covers the whole canvas, whatever the camera does
 const vertexShader = /* glsl */ `
@@ -19,6 +22,8 @@ const fragmentShader = /* glsl */ `
   uniform float time;
   uniform float aspect;
   uniform vec3 glow;
+  uniform sampler2D name;
+  uniform float nameRatio; // width divided by height
 
   float light(vec2 p, vec2 center, vec2 size) {
     vec2 d = (p - center) / size;
@@ -49,6 +54,12 @@ const fragmentShader = /* glsl */ `
     color += vec3(0.05, 0.06, 0.08) * (1.0 - smoothstep(-0.25, 0.0, ring)) * 0.6;
     color += vec3(0.3, 0.34, 0.4) * (1.0 - smoothstep(0.0, 0.003, abs(ring))) * smoothstep(0.2, 0.9, vUv.y);
 
+    // The giant shoe name: as wide as fits, always the same distance from the top. The ribs bend it a little too
+    float nameWidth = min(aspect * 0.88, 0.4 * nameRatio);
+    vec2 n = (p + vec2(rib * 0.012 * glass, 0.0) - vec2(aspect * 0.5, 0.83)) / vec2(nameWidth, nameWidth / nameRatio) + vec2(0.5, 1.0);
+    float inside = step(0.0, n.x) * step(n.x, 1.0) * step(0.0, n.y) * step(n.y, 1.0);
+    color = mix(color, glow * mix(0.35, 0.95, n.y) + 0.02, texture2D(name, n).r * inside);
+
     color *= 1.0 - 0.65 * smoothstep(0.8, 1.0, vUv.y); // darker behind the menu, so it stays readable
 
     // Fine grain hides the stripes that dark gradients show on screens
@@ -57,10 +68,47 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
-const uniforms = { time: { value: 0 }, aspect: { value: 1 }, glow: { value: new Color() } };
+const uniforms = {
+  time: { value: 0 },
+  aspect: { value: 1 },
+  glow: { value: new Color() },
+  name: { value: null },
+  nameRatio: { value: 1 },
+};
+
+// Writes the name in white on a black picture that fits the letters exactly. The shader gives it its color
+function drawName() {
+  const canvas = document.createElement("canvas");
+  const pen = canvas.getContext("2d")!;
+  const font = `600px ${display.style.fontFamily}`;
+  pen.font = font;
+  const box = pen.measureText(NAME);
+  canvas.width = box.actualBoundingBoxLeft + box.actualBoundingBoxRight;
+  canvas.height = box.actualBoundingBoxAscent + box.actualBoundingBoxDescent;
+  pen.font = font; // changing the size of a canvas resets its settings
+  pen.fillStyle = "white";
+  pen.fillText(NAME, box.actualBoundingBoxLeft, box.actualBoundingBoxAscent);
+  return canvas;
+}
 
 export function GlassBackdrop({ glow }: { glow: string }) {
   const material = useRef<ShaderMaterial>(null);
+
+  useEffect(() => {
+    let texture: CanvasTexture | undefined;
+    let gone = false;
+    document.fonts.load(`600px ${display.style.fontFamily}`, NAME).then(() => {
+      if (gone) return;
+      const picture = drawName();
+      texture = new CanvasTexture(picture);
+      material.current!.uniforms.name.value = texture;
+      material.current!.uniforms.nameRatio.value = picture.width / picture.height;
+    });
+    return () => {
+      gone = true;
+      texture?.dispose();
+    };
+  }, []);
 
   useFrame(({ clock, size }, delta) => {
     const { time, aspect, glow: current } = material.current!.uniforms;
