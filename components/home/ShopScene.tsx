@@ -72,12 +72,6 @@ export function ShopScene() {
 
       {/* Clicks pass through the empty parts of this layer to the shoe, so it can be dragged */}
       <div className="pointer-events-none absolute inset-0 *:pointer-events-auto">
-        <p
-          className={`shop-text absolute top-[59%] left-[61%] hidden rounded-full px-4 py-2 text-sm md:block ${glass}`}
-        >
-          Carbon plate / 185g
-        </p>
-
         <div
           className={`shop-text absolute inset-x-4 bottom-6 flex items-center gap-2 rounded-3xl p-3 pl-4 md:bottom-8 md:mx-auto md:w-[27rem] md:gap-4 md:pl-5 ${glass}`}
         >
