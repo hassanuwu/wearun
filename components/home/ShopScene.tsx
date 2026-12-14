@@ -110,7 +110,7 @@ export function ShopScene() {
         </div>
       </div>
 
-      <TechScene bigWords={!failed} />
+      <TechScene />
     </div>
   );
 }

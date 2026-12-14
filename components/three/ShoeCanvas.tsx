@@ -23,7 +23,7 @@ function along(values: number[], distance: number) {
 }
 
 // One copy of the shoe, painted: only light, colorless parts take the tint, so the gum sole and dark collar stay
-function usePaintedShoe(tint: string, glow: string) {
+function usePaintedShoe(tint: string) {
   const { scene } = useGLTF(MODEL);
   return useMemo(() => {
     const brightness = { value: 1 };
@@ -37,9 +37,8 @@ function usePaintedShoe(tint: string, glow: string) {
         shader.uniforms.tint = { value: new Color(tint) };
         shader.uniforms.brightness = brightness;
         shader.uniforms.xray = xray;
-        shader.uniforms.glow = { value: new Color(glow) };
         shader.fragmentShader = shader.fragmentShader
-          .replace("#include <common>", "#include <common>\nuniform vec3 tint;\nuniform float brightness;\nuniform float xray;\nuniform vec3 glow;")
+          .replace("#include <common>", "#include <common>\nuniform vec3 tint;\nuniform float brightness;\nuniform float xray;")
           .replace(
             "#include <map_fragment>",
             `#include <map_fragment>
@@ -52,8 +51,8 @@ function usePaintedShoe(tint: string, glow: string) {
             "#include <opaque_fragment>",
             // X-ray: only the outline of the shoe stays, where its surface turns away from you
             `float rim = pow(1.0 - abs(dot(normal, normalize(vViewPosition))), 2.0);
-            outgoingLight = mix(outgoingLight * brightness, glow * 0.5 + rim * (glow + 0.4), xray);
-            diffuseColor.a = mix(1.0, 0.1 + rim * 0.8, xray);
+            outgoingLight = mix(outgoingLight * brightness, rim * vec3(0.8, 0.86, 0.95), xray);
+            diffuseColor.a = mix(1.0, 0.05 + rim * 0.75, xray);
             #include <opaque_fragment>`,
           );
       };
@@ -65,7 +64,7 @@ function usePaintedShoe(tint: string, glow: string) {
       xray.value = seeThrough;
     };
     return { shoe, setLook };
-  }, [scene, tint, glow]);
+  }, [scene, tint]);
 }
 
 type Ring = { position: number; turn: number };
@@ -85,7 +84,7 @@ function Shoe({ place, ring, shot, active, calm }: ShoeProps) {
   const spin = useRef<Group>(null);
   const model = useRef<Group>(null);
   const { tint, glow } = apexRunner[place];
-  const { shoe, setLook } = usePaintedShoe(tint, glow);
+  const { shoe, setLook } = usePaintedShoe(tint);
 
   useFrame(({ viewport: { width, height } }) => {
     // How many places this shoe is from the middle. It wraps around, so the last one sits next to the first
@@ -97,8 +96,8 @@ function Shoe({ place, ring, shot, active, calm }: ShoeProps) {
     const { alone, zoom, x, y, turn, tilt, roll, partX, partY, partZ, xray } = shot.current;
     const middle = Math.max(0, 1 - distance);
     const phone = width < height;
-    // In the engineering story the shoe shrinks to fit the screen on a phone, or the space beside the text
-    const fit = MathUtils.lerp(1, phone ? 0.82 : Math.min(1, (width * 0.183) / size), alone);
+    // In the engineering story the shoe shrinks to fit the screen on a phone, or on a narrow window
+    const fit = MathUtils.lerp(1, phone ? 0.7 : Math.min(1, (width * 0.183) / size), alone);
     const away = 1 + alone * (1 - middle); // the side shoes slide out of the picture
 
     spot.current!.visible = middle > 0 || alone < 1;
@@ -116,7 +115,7 @@ function Shoe({ place, ring, shot, active, calm }: ShoeProps) {
     // Slide the shoe so the part being explained stays at the chosen spot on the screen
     model.current!.localToWorld(held.set(partX, partY, partZ));
     spot.current!.position.x += (phone ? 0 : x * width) - held.x;
-    spot.current!.position.y += (phone ? y + 0.14 * alone : y) * height - held.y;
+    spot.current!.position.y += (phone ? y + 0.07 * alone : y) * height - held.y;
     spot.current!.position.z -= held.z;
   });
 

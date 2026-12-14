@@ -4,11 +4,11 @@ import { parts } from "@/data/technology";
 export function TechList() {
   return (
     <section className="hidden px-4 py-24 motion-reduce:block md:px-8 noscript:block">
-      <h2 className="text-4xl font-bold tracking-tight uppercase md:text-6xl">Inside the Apex Runner</h2>
+      <h2 className="text-4xl font-normal tracking-tight md:text-6xl">Inside the Apex Runner</h2>
       <dl className="mt-12 grid gap-10 md:grid-cols-2">
         {parts.map(({ name, text }) => (
           <div key={name}>
-            <dt className="text-2xl font-bold uppercase">{name}</dt>
+            <dt className="text-2xl tracking-tight">{name}</dt>
             <dd className="mt-3 max-w-[50ch] leading-relaxed text-white/80">{text}</dd>
           </div>
         ))}
