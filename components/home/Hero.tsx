@@ -4,21 +4,60 @@ import Image from "next/image";
 import { useRef } from "react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 
-// Free photos from Unsplash. drift = how far each one travels while you scroll (% of its own size)
-const frames = [
+// Free photos from Unsplash, listed from farthest to nearest so near ones cover far ones.
+// depth = how far ahead of the camera a photo waits. push = how far it moves aside to let you through:
+// minus = left, plus = right, 0 = center, where it lifts up and fades above you
+const photos = [
+  // CENTER, you reach the light: runner in a tunnel, by @iprefermike
+  { photo: "1633394443693-8b930f9889bc", depth: 2800, push: "0vw", place: "left-[21%] top-[26%] aspect-3/4 w-[58vw] md:left-[39%] md:top-[18%] md:w-[22vw]" },
+  // Blue jacket sprint, by @under_afiq
+  { photo: "1602405384969-d8f9d3aff52b", depth: 2570, push: "6vw", place: "left-[62%] top-[14%] aspect-3/2 w-[50vw] md:left-[66%] md:top-[8%] md:w-[27vw]" },
+  // Red shirt by the river, by @garybpt
+  { photo: "1603102859961-64b17d43580d", depth: 2340, push: "-6vw", place: "left-[-15%] top-[56%] aspect-3/2 w-[51vw] md:left-[4%] md:top-[52%] md:w-[29vw]" },
+  // Race legs, by @pierreantoinef
+  { photo: "1759674861540-afed9f86f94a", depth: 2110, push: "6vw", place: "left-[64%] top-[50%] aspect-3/4 w-[36vw] md:left-[67%] md:top-[42%] md:w-[18vw]" },
+  // CENTER, you keep climbing: sunset silhouette, by @ventiviews
+  { photo: "1594882645126-14020914d58d", depth: 1880, push: "0vw", place: "left-[12%] top-[34%] aspect-3/2 w-[76vw] md:left-[33%] md:top-[24%] md:w-[34vw]" },
+  // Leap at night, by @ventiviews
+  { photo: "1718248028292-81839c7bec69", depth: 1650, push: "-6vw", place: "left-[-14%] top-[12%] aspect-3/2 w-[50vw] md:left-[6%] md:top-[6%] md:w-[27vw]" },
+  // Black and white racer, by @jor9en
+  { photo: "1744706908605-ac30eb45f98c", depth: 1420, push: "6vw", place: "left-[63%] top-[12%] aspect-3/4 w-[38vw] md:left-[65%] md:top-[5%] md:w-[19vw]" },
+  // Wet road at dusk, by @we_are_rising
+  { photo: "1502224562085-639556652f33", depth: 1190, push: "-6vw", place: "left-[-15%] top-[56%] aspect-3/2 w-[51vw] md:left-[4%] md:top-[52%] md:w-[29vw]" },
+  // CENTER, you start alone: runner in headlights, by @shhaayyoonn
+  { photo: "1650537167988-5a295c5fdde6", depth: 960, push: "0vw", place: "left-[21%] top-[26%] aspect-3/4 w-[58vw] md:left-[39%] md:top-[18%] md:w-[22vw]" },
+  // Night sprint, by @ventiviews
+  { photo: "1705468616275-616b7c01d317", depth: 730, push: "6vw", place: "left-[64%] top-[50%] aspect-3/4 w-[36vw] md:left-[67%] md:top-[42%] md:w-[18vw]" },
+  // Three runners in blue, by @fitmasu
+  { photo: "1552674605-db6ffd4facb5", depth: 500, push: "-6vw", place: "left-[-14%] top-[12%] aspect-3/2 w-[50vw] md:left-[6%] md:top-[6%] md:w-[27vw]" },
   // Light trails, by @ventiviews
-  { photo: "1743630738188-fa5e200d4ab8", drift: -10, place: "left-[5%] top-0 h-[50%] w-[90vw] md:left-[28%] md:h-[62%] md:w-[42vw] *:object-top" },
+  { photo: "1743630738188-fa5e200d4ab8", depth: 0, push: "-55vw", place: "left-[5%] top-0 h-[50%] w-[90vw] md:left-[28%] md:h-[62%] md:w-[42vw] *:object-top" },
   // Runner tying laces, by @travelling_mo
-  { photo: "1679769177248-727f4d1047a5", drift: -60, place: "left-[4%] top-[38%] aspect-3/2 w-[58vw] md:left-[16%] md:top-[34%] md:w-[28vw]" },
+  { photo: "1679769177248-727f4d1047a5", depth: 0, push: "-24vw", place: "left-[4%] top-[38%] aspect-3/2 w-[58vw] md:left-[16%] md:top-[34%] md:w-[28vw]" },
   // Shoe mid-stride, by @jbl12761
-  { photo: "1639843093167-ed40b985c01e", drift: -35, place: "left-[30%] top-[12%] aspect-4/5 w-[46vw] md:left-[39%] md:top-[6%] md:w-[19vw]" },
+  { photo: "1639843093167-ed40b985c01e", depth: 0, push: "32vw", place: "left-[30%] top-[12%] aspect-4/5 w-[46vw] md:left-[39%] md:top-[6%] md:w-[19vw]" },
   // City blur, by @northwoodn
-  { photo: "1653463961295-1318f1997f11", drift: -110, place: "left-[62%] top-[26%] aspect-3/4 w-[34vw] md:left-[60%] md:top-[12%] md:w-[15vw]" },
+  { photo: "1653463961295-1318f1997f11", depth: 0, push: "10vw", place: "left-[62%] top-[26%] aspect-3/4 w-[34vw] md:left-[60%] md:top-[12%] md:w-[15vw]" },
   // Mountain road, by @sagefriedman
-  { photo: "1522040942177-269680274214", drift: -80, place: "left-[24%] top-[64%] aspect-square w-[44vw] md:left-[36%] md:top-[60%] md:w-[18vw]" },
-  // Lone runner on a track, by @nikita_pishchugin
-  { photo: "1776935889501-68e5607fa42a", drift: -50, place: "left-[46%] top-[52%] aspect-video w-[60vw] md:left-[51%] md:top-[46%] md:w-[33vw]" },
+  { photo: "1522040942177-269680274214", depth: 0, push: "-32vw", place: "left-[24%] top-[64%] aspect-square w-[44vw] md:left-[36%] md:top-[60%] md:w-[18vw]" },
 ];
+
+// Lone runner on a track, by @nikita_pishchugin. --p is how far it has shrunk: 0 = full screen, 1 = in its spot.
+// Full screen is 110%, so no edge shows when the mouse shifts the photos
+const opening = {
+  photo: "1776935889501-68e5607fa42a",
+  depth: 0,
+  push: "18vw",
+  place:
+    "opening [--p:0] motion-reduce:[--p:1] noscript:[--p:1] [--x:46%] [--y:52%] [--w:60vw] md:[--x:51%] md:[--y:46%] md:[--w:33vw] left-[calc(-5%+(var(--x)+5%)*var(--p))] top-[calc(-5%+(var(--y)+5%)*var(--p))] w-[calc(110%-(110%-var(--w))*var(--p))] h-[calc(110%-(110%-var(--w)*9/16)*var(--p))]",
+};
+
+const frames = [...photos, opening];
+
+const WALK_START = 5.8;
+const WALK_SPEED = 330; // depth covered per second of the timeline
+const GONE = 500; // fully faded here, before it reaches the camera at 800 (the perspective)
+const TURN = 40; // degrees each photo turns toward you, like a curved panorama
 
 export function Hero() {
   const section = useRef<HTMLElement>(null);
@@ -33,7 +72,7 @@ export function Hero() {
         const scatter = { amount: 0.8, from: "random" } as const;
 
         // The scroll bar is the play button: this timeline moves only while you scroll
-        gsap
+        const timeline = gsap
           .timeline({
             scrollTrigger: {
               trigger: section.current,
@@ -42,17 +81,44 @@ export function Hero() {
               scrub: 1,
             },
           })
-          // 1. Step through the shoe print
+          // 1. Fly through the logo
           .to(opening.chars, { opacity: 0, duration: 0.2, stagger: scatter }, 0)
-          .to(".print", { scale: 11, duration: 4, ease: "power2.in" }, 0)
-          .set(".print", { autoAlpha: 0 })
-          // 2. The film frames drift past at different speeds
+          .to(".logo", { scale: 20, svgOrigin: "485 214", duration: 4, ease: "power2.in" }, 0)
+          .set(".logo", { autoAlpha: 0 })
           .from(".frames", { scale: 1.3, duration: 4, ease: "power1.out" }, 0)
-          .to(".frame", { yPercent: (i) => frames[i].drift, duration: 6, ease: "none" }, 3)
-          // 3. Lights down, title up
-          .to(".frames", { opacity: 0.35, duration: 1.5 }, 5)
-          .from(title.chars, { opacity: 0, duration: 0.3, stagger: scatter }, 5.5)
-          .from(".hero-fade", { autoAlpha: 0, y: 30, duration: 1 }, 6.5);
+          // 2. The full-screen runner shrinks into its spot among the others
+          .to(".opening", { "--p": 1, duration: 2, ease: "power2.inOut" }, 3.6)
+          // 4. Title up, as the last photos pass
+          .from(title.chars, { opacity: 0, duration: 0.3, stagger: scatter }, 15.2)
+          .from(".hero-fade", { autoAlpha: 0, y: 30, duration: 1 }, 16)
+          // The road behind it all: fades in, rolls toward you, then dims for the title
+          .to(".road", { opacity: 0.6, duration: 2 }, 4.2)
+          .to(".road", { scale: 1.6, duration: 13.4, ease: "none" }, 3.6)
+          .to(".road", { opacity: 0.3, duration: 1 }, 15.2);
+
+        // 3. Walk forward: every photo comes closer at the same speed and dissolves just before it passes
+        gsap.utils.toArray<HTMLElement>(".frame").forEach((frame, i) => {
+          const { depth, push } = frames[i];
+          const duration = (depth + GONE) / WALK_SPEED;
+          const side = Math.sign(parseFloat(push));
+          const rotationY = -side * TURN;
+
+          timeline
+            .fromTo(
+              frame,
+              { z: -depth, rotationY: depth ? rotationY : 0 },
+              { z: GONE, x: push, rotationY, duration, ease: "none" },
+              WALK_START,
+            )
+            .to(frame, { autoAlpha: 0, duration: 0.8, ease: "sine.inOut" }, WALK_START + duration - 0.8);
+          if (side === 0) {
+            timeline.to(frame, { y: "-32vh", rotationX: -25, duration: 2, ease: "power2.in" }, WALK_START + duration - 2);
+          }
+          if (depth > 0) {
+            const appears = WALK_START + ((depth - 500) * 0.45) / WALK_SPEED;
+            timeline.to(frame, { opacity: 1, duration: 1.4, ease: "sine.inOut" }, appears);
+          }
+        });
       });
 
       // With a mouse, the photos shift slightly against the pointer
@@ -71,22 +137,35 @@ export function Hero() {
   );
 
   return (
-    <section ref={section} className="relative h-[400vh] motion-reduce:h-dvh noscript:h-dvh">
+    <section ref={section} className="relative h-[800vh] motion-reduce:h-dvh noscript:h-dvh">
       <div className="sticky top-0 h-dvh overflow-hidden bg-black">
-        <div aria-hidden="true" className="frames absolute inset-0 motion-reduce:opacity-35">
-          {frames.map(({ photo, place }) => (
-            <div key={photo} className={`frame absolute overflow-hidden ${place}`}>
+        {/* Forest road, by @thanospal */}
+        <div aria-hidden="true" className="road absolute inset-0 origin-[50%_48%] opacity-0">
+          <Image
+            src="https://images.unsplash.com/photo-1519376108558-7b6471e87264?w=1600&q=80"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+        <div aria-hidden="true" className="frames absolute inset-0 perspective-[800px] motion-reduce:opacity-35">
+          {frames.map(({ photo, depth, push, place }) => (
+            <div key={photo} className={`frame absolute overflow-hidden will-change-transform ${depth ? "opacity-0" : ""} ${place}`}>
               <Image
-                src={`https://images.unsplash.com/photo-${photo}?w=1600&q=80`}
+                src={`https://images.unsplash.com/photo-${photo}?w=2400&q=80`}
                 alt=""
                 fill
-                loading="eager"
-                sizes="(min-width: 768px) 35vw, 60vw"
+                loading={depth ? "lazy" : "eager"}
+                sizes={photo === opening.photo || push === "0vw" ? "100vw" : "(min-width: 768px) 35vw, 60vw"}
                 className="object-cover"
               />
             </div>
           ))}
         </div>
+
+        {/* Soft shadow so the menu stays readable over the photos */}
+        <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-black via-black/70 to-transparent" />
 
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 px-4 text-center">
           <h1 className="hero-title text-6xl leading-[0.9] font-bold tracking-tighter uppercase md:text-[11vw]">
@@ -105,28 +184,26 @@ export function Hero() {
           </div>
         </div>
 
-        {/* A light wall with a shoe print cut out of it. Scrolling scales it until you pass through */}
+        {/* A light wall with the logo cut out of it. Scrolling scales it until you pass through */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 motion-reduce:hidden noscript:hidden"
         >
           <svg
-            viewBox="25 -8 50 116"
-            className="print h-full w-full origin-[48%_31%] overflow-visible fill-foreground will-change-transform"
+            viewBox="0 0 1000 550"
+            className="h-full w-full fill-foreground"
           >
-            <path
-              fillRule="evenodd"
-              transform="rotate(8 49 28)"
-              d="M-300-150H400V250H-300Z
-                 M38 6C52-2 68 8 69 28C70 42 62 48 61 58C60 65 44 66 40 58C36 48 30 42 29 28C28 18 31 10 38 6Z
-                 M42 71C46 68 57 68 60 72C64 78 64 90 58 95C53 99 45 98 41 94C36 88 37 76 42 71Z"
-            />
-            {/* Tread lines. None may cross y=28, the point we zoom into */}
-            <path
-              transform="rotate(8 49 28)"
-              className="fill-none stroke-foreground stroke-[1.8]"
-              d="M20 17Q49 5 78 17M20 41Q49 30 78 41M20 49Q49 38 78 49M20 57Q49 46 78 57M30 82Q50 73 72 82M30 90Q50 81 72 90"
-            />
+            {/* Scale the drawing, never the svg: a 20x svg is too big for the graphics card */}
+            <g className="origin-center scale-92 md:scale-62">
+              <path
+                className="logo"
+                fillRule="evenodd"
+                d="M-9000-9000H9000V9000H-9000Z
+                   M18 172H235C262 175 278 198 278 225V265L146 430V275C143 220 90 185 18 172Z
+                   M570 37H667L578 155V270L447 432V322L352 442C322 480 280 512 230 512H85C130 495 178 460 208 424L450 112C482 72 520 40 570 37Z
+                   M880 37H975L665 440C632 482 590 512 540 512H395C442 495 485 460 518 420L758 112C790 72 830 38 880 37Z"
+              />
+            </g>
           </svg>
           <div className="absolute inset-x-4 bottom-8 flex items-end justify-between font-bold text-background uppercase md:inset-x-8">
             <p className="opening-text">
