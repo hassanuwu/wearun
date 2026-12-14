@@ -97,7 +97,7 @@ function Shoe({ place, ring, shot, active, calm }: ShoeProps) {
     const { alone, zoom, x, y, turn, tilt, roll, partX, partY, partZ, xray } = shot.current;
     const middle = Math.max(0, 1 - distance);
     const phone = width < height;
-    // In the engineering story the shoe shrinks to fit the screen on a phone, or the space beside the text card
+    // In the engineering story the shoe shrinks to fit the screen on a phone, or the space beside the text
     const fit = MathUtils.lerp(1, phone ? 0.82 : Math.min(1, (width * 0.183) / size), alone);
     const away = 1 + alone * (1 - middle); // the side shoes slide out of the picture
 
@@ -113,7 +113,7 @@ function Shoe({ place, ring, shot, active, calm }: ShoeProps) {
     setLook(along(BRIGHTNESS, distance) * (1 - alone * (1 - middle)), xray * middle);
 
     if (middle < 1) return;
-    // Slide the shoe so the part being explained sits exactly where its pointer is
+    // Slide the shoe so the part being explained stays at the chosen spot on the screen
     model.current!.localToWorld(held.set(partX, partY, partZ));
     spot.current!.position.x += (phone ? 0 : x * width) - held.x;
     spot.current!.position.y += (phone ? y + 0.14 * alone : y) * height - held.y;

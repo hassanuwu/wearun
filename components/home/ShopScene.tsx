@@ -7,7 +7,6 @@ import { LiquidButton } from "@/components/home/LiquidButton";
 import { TechScene } from "@/components/home/TechScene";
 import { ShoeBoundary } from "@/components/three/ShoeBoundary";
 import { apexRunner } from "@/data/products";
-import { glass } from "@/lib/glass";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { apex } from "@/lib/lettering";
 
@@ -94,7 +93,7 @@ export function ShopScene() {
         </div>
 
         <div
-          className={`shop-text absolute inset-x-4 bottom-6 flex items-center gap-2 rounded-3xl p-3 pl-4 md:bottom-8 md:mx-auto md:w-80 md:pl-5 ${glass}`}
+          className="shop-text absolute inset-x-4 bottom-6 flex items-center gap-2 rounded-3xl p-3 pl-4 border border-white/15 bg-white/8 shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_32px_rgb(0_0_0/0.35)] backdrop-blur-xl md:bottom-8 md:mx-auto md:w-80 md:pl-5"
         >
           <div key={shoe.color} aria-live="polite" className="flex-1 whitespace-nowrap transition-opacity duration-700 starting:opacity-0">
             <h2 className="font-bold">Apex Runner</h2>
@@ -111,7 +110,7 @@ export function ShopScene() {
         </div>
       </div>
 
-      <TechScene pointers={!failed} />
+      <TechScene bigWords={!failed} />
     </div>
   );
 }
