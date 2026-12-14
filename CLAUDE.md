@@ -120,6 +120,6 @@ Musa can change your role at any time by saying so.
   If 3D fails, a picture of the shoe shows instead. Parts of Stages 3 (color switcher) and 4 (3D, scroll story) are done early.
 - **Draft 1** (smoky studio, one shoe) is kept on the branch `draft-1`.
 - **Next:** rest of Stage 1, in this order: featured sneakers, brand story, footer.
-- **Open:** hero photos still load from Unsplash, which is sometimes slow; store them in `public/images`. Test on a real phone.
+- **Open:** test on a real phone.
 - **Testing tip:** keep the site open in one place only. Two copies of the 3D share the graphics chip and stutter.
 - **Tried and rejected for the hero:** black-screen text intro with Anton, script/serif fonts, plain flat color backgrounds.

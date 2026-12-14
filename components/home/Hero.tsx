@@ -5,48 +5,48 @@ import { useRef } from "react";
 import { ShopScene } from "@/components/home/ShopScene";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 
-// Free photos from Unsplash, listed from farthest to nearest so near ones cover far ones.
+// Free photos from Unsplash, stored in public/images/run. Listed from farthest to nearest so near ones cover far ones.
 // depth = how far ahead of the camera a photo waits. push = how far it moves aside to let you through:
 // minus = left, plus = right, 0 = center, where it lifts up and fades above you
 const photos = [
   // CENTER, you reach the light: runner in a tunnel, by @iprefermike
-  { photo: "1633394443693-8b930f9889bc", depth: 2800, push: "0vw", place: "left-[21%] top-[26%] aspect-3/4 w-[58vw] md:left-[39%] md:top-[18%] md:w-[22vw]" },
+  { photo: "tunnel", depth: 2800, push: "0vw", place: "left-[21%] top-[26%] aspect-3/4 w-[58vw] md:left-[39%] md:top-[18%] md:w-[22vw]" },
   // Blue jacket sprint, by @under_afiq
-  { photo: "1602405384969-d8f9d3aff52b", depth: 2570, push: "6vw", place: "left-[62%] top-[14%] aspect-3/2 w-[50vw] md:left-[66%] md:top-[8%] md:w-[27vw]" },
+  { photo: "blue-jacket", depth: 2570, push: "6vw", place: "left-[62%] top-[14%] aspect-3/2 w-[50vw] md:left-[66%] md:top-[8%] md:w-[27vw]" },
   // Red shirt by the river, by @garybpt
-  { photo: "1603102859961-64b17d43580d", depth: 2340, push: "-6vw", place: "left-[-15%] top-[56%] aspect-3/2 w-[51vw] md:left-[4%] md:top-[52%] md:w-[29vw]" },
+  { photo: "river", depth: 2340, push: "-6vw", place: "left-[-15%] top-[56%] aspect-3/2 w-[51vw] md:left-[4%] md:top-[52%] md:w-[29vw]" },
   // Race legs, by @pierreantoinef
-  { photo: "1759674861540-afed9f86f94a", depth: 2110, push: "6vw", place: "left-[64%] top-[50%] aspect-3/4 w-[36vw] md:left-[67%] md:top-[42%] md:w-[18vw]" },
+  { photo: "race-legs", depth: 2110, push: "6vw", place: "left-[64%] top-[50%] aspect-3/4 w-[36vw] md:left-[67%] md:top-[42%] md:w-[18vw]" },
   // CENTER, you keep climbing: sunset silhouette, by @ventiviews
-  { photo: "1594882645126-14020914d58d", depth: 1880, push: "0vw", place: "left-[12%] top-[34%] aspect-3/2 w-[76vw] md:left-[33%] md:top-[24%] md:w-[34vw]" },
+  { photo: "sunset", depth: 1880, push: "0vw", place: "left-[12%] top-[34%] aspect-3/2 w-[76vw] md:left-[33%] md:top-[24%] md:w-[34vw]" },
   // Leap at night, by @ventiviews
-  { photo: "1718248028292-81839c7bec69", depth: 1650, push: "-6vw", place: "left-[-14%] top-[12%] aspect-3/2 w-[50vw] md:left-[6%] md:top-[6%] md:w-[27vw]" },
+  { photo: "night-leap", depth: 1650, push: "-6vw", place: "left-[-14%] top-[12%] aspect-3/2 w-[50vw] md:left-[6%] md:top-[6%] md:w-[27vw]" },
   // Black and white racer, by @jor9en
-  { photo: "1744706908605-ac30eb45f98c", depth: 1420, push: "6vw", place: "left-[63%] top-[12%] aspect-3/4 w-[38vw] md:left-[65%] md:top-[5%] md:w-[19vw]" },
+  { photo: "racer", depth: 1420, push: "6vw", place: "left-[63%] top-[12%] aspect-3/4 w-[38vw] md:left-[65%] md:top-[5%] md:w-[19vw]" },
   // Wet road at dusk, by @we_are_rising
-  { photo: "1502224562085-639556652f33", depth: 1190, push: "-6vw", place: "left-[-15%] top-[56%] aspect-3/2 w-[51vw] md:left-[4%] md:top-[52%] md:w-[29vw]" },
+  { photo: "wet-road", depth: 1190, push: "-6vw", place: "left-[-15%] top-[56%] aspect-3/2 w-[51vw] md:left-[4%] md:top-[52%] md:w-[29vw]" },
   // CENTER, you start alone: runner in headlights, by @shhaayyoonn
-  { photo: "1650537167988-5a295c5fdde6", depth: 960, push: "0vw", place: "left-[21%] top-[26%] aspect-3/4 w-[58vw] md:left-[39%] md:top-[18%] md:w-[22vw]" },
+  { photo: "headlights", depth: 960, push: "0vw", place: "left-[21%] top-[26%] aspect-3/4 w-[58vw] md:left-[39%] md:top-[18%] md:w-[22vw]" },
   // Night sprint, by @ventiviews
-  { photo: "1705468616275-616b7c01d317", depth: 730, push: "6vw", place: "left-[64%] top-[50%] aspect-3/4 w-[36vw] md:left-[67%] md:top-[42%] md:w-[18vw]" },
+  { photo: "night-sprint", depth: 730, push: "6vw", place: "left-[64%] top-[50%] aspect-3/4 w-[36vw] md:left-[67%] md:top-[42%] md:w-[18vw]" },
   // Three runners in blue, by @fitmasu
-  { photo: "1552674605-db6ffd4facb5", depth: 500, push: "-6vw", place: "left-[-14%] top-[12%] aspect-3/2 w-[50vw] md:left-[6%] md:top-[6%] md:w-[27vw]" },
+  { photo: "three-runners", depth: 500, push: "-6vw", place: "left-[-14%] top-[12%] aspect-3/2 w-[50vw] md:left-[6%] md:top-[6%] md:w-[27vw]" },
   // Light trails, by @ventiviews
-  { photo: "1743630738188-fa5e200d4ab8", depth: 0, push: "-55vw", place: "left-[5%] top-0 h-[50%] w-[90vw] md:left-[28%] md:h-[62%] md:w-[42vw] *:object-top" },
+  { photo: "light-trails", depth: 0, push: "-55vw", place: "left-[5%] top-0 h-[50%] w-[90vw] md:left-[28%] md:h-[62%] md:w-[42vw] *:object-top" },
   // Runner tying laces, by @travelling_mo
-  { photo: "1679769177248-727f4d1047a5", depth: 0, push: "-24vw", place: "left-[4%] top-[38%] aspect-3/2 w-[58vw] md:left-[16%] md:top-[34%] md:w-[28vw]" },
+  { photo: "laces", depth: 0, push: "-24vw", place: "left-[4%] top-[38%] aspect-3/2 w-[58vw] md:left-[16%] md:top-[34%] md:w-[28vw]" },
   // Shoe mid-stride, by @jbl12761
-  { photo: "1639843093167-ed40b985c01e", depth: 0, push: "32vw", place: "left-[30%] top-[12%] aspect-4/5 w-[46vw] md:left-[39%] md:top-[6%] md:w-[19vw]" },
+  { photo: "mid-stride", depth: 0, push: "32vw", place: "left-[30%] top-[12%] aspect-4/5 w-[46vw] md:left-[39%] md:top-[6%] md:w-[19vw]" },
   // City blur, by @northwoodn
-  { photo: "1653463961295-1318f1997f11", depth: 0, push: "10vw", place: "left-[62%] top-[26%] aspect-3/4 w-[34vw] md:left-[60%] md:top-[12%] md:w-[15vw]" },
+  { photo: "city-blur", depth: 0, push: "10vw", place: "left-[62%] top-[26%] aspect-3/4 w-[34vw] md:left-[60%] md:top-[12%] md:w-[15vw]" },
   // Mountain road, by @sagefriedman
-  { photo: "1522040942177-269680274214", depth: 0, push: "-32vw", place: "left-[24%] top-[64%] aspect-square w-[44vw] md:left-[36%] md:top-[60%] md:w-[18vw]" },
+  { photo: "mountain-road", depth: 0, push: "-32vw", place: "left-[24%] top-[64%] aspect-square w-[44vw] md:left-[36%] md:top-[60%] md:w-[18vw]" },
 ];
 
 // Lone runner on a track, by @nikita_pishchugin. --p is how far it has shrunk: 0 = full screen, 1 = in its spot.
 // Full screen is 110%, so no edge shows when the mouse shifts the photos
 const opening = {
-  photo: "1776935889501-68e5607fa42a",
+  photo: "track",
   depth: 0,
   push: "18vw",
   place:
@@ -147,7 +147,7 @@ export function Hero() {
         {/* Forest road, by @thanospal */}
         <div aria-hidden="true" className="road absolute inset-0 origin-[50%_48%] opacity-0">
           <Image
-            src="https://images.unsplash.com/photo-1519376108558-7b6471e87264?w=1600&q=80"
+            src="/images/run/forest-road.webp"
             alt=""
             fill
             sizes="100vw"
@@ -158,7 +158,7 @@ export function Hero() {
           {frames.map(({ photo, depth, push, place }) => (
             <div key={photo} className={`frame absolute overflow-hidden will-change-transform ${depth ? "opacity-0" : ""} ${place}`}>
               <Image
-                src={`https://images.unsplash.com/photo-${photo}?w=2400&q=80`}
+                src={`/images/run/${photo}.webp`}
                 alt=""
                 fill
                 loading={depth ? "lazy" : "eager"}
