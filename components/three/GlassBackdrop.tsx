@@ -24,6 +24,9 @@ const fragmentShader = /* glsl */ `
   uniform sampler2D name;
   uniform float nameRatio; // width divided by height
   uniform float quiet; // 0 = the shop screen, 1 = the engineering story: no name, no ribs, only soft studio light
+  uniform sampler2D title; // the elegant name of the ad
+  uniform float titleRatio;
+  uniform float titleShow; // 0 = gone, 1 = visible
   uniform float sweep; // where the light passing over the name is, from left (0) to right (1)
 
   float light(vec2 p, vec2 center, vec2 size) {
@@ -63,6 +66,11 @@ const fragmentShader = /* glsl */ `
 
     vec3 studio = vec3(0.016, 0.017, 0.02);
     studio += vec3(0.2, 0.215, 0.24) * light(p, vec2(aspect * 0.5, 0.58), vec2(aspect * 0.4, 0.42));
+
+    float titleWidth = min(aspect * 0.92, 0.6 * titleRatio);
+    vec2 t = (p - vec2(aspect * 0.5, 0.9)) / vec2(titleWidth, titleWidth / titleRatio) + vec2(0.5, 1.0);
+    float inTitle = step(0.0, t.x) * step(t.x, 1.0) * step(0.0, t.y) * step(t.y, 1.0);
+    studio = mix(studio, vec3(0.88, 0.89, 0.91), texture2D(title, t).r * inTitle * titleShow);
     color = mix(color, studio, quiet);
 
     color *= 1.0 - 0.65 * smoothstep(0.8, 1.0, vUv.y); // darker behind the menu, so it stays readable
@@ -80,6 +88,9 @@ const uniforms = {
   name: { value: null },
   nameRatio: { value: apex.width / apex.height },
   quiet: { value: 0 },
+  title: { value: null },
+  titleRatio: { value: 1 },
+  titleShow: { value: 0 },
   sweep: { value: -1 },
 };
 
@@ -97,6 +108,21 @@ function drawName() {
   return canvas;
 }
 
+// Writes the full name in the elegant font, white on black
+async function drawTitle() {
+  const font = `400px ${getComputedStyle(document.documentElement).getPropertyValue("--font-italiana")}`;
+  await document.fonts.load(font); // a canvas does not wait for fonts by itself
+  const canvas = document.createElement("canvas");
+  const pen = canvas.getContext("2d")!;
+  pen.font = font;
+  canvas.width = Math.ceil(pen.measureText("Apex Runner").width) + 20;
+  canvas.height = 460;
+  pen.font = font; // changing the size of a canvas resets its pen
+  pen.fillStyle = "white";
+  pen.fillText("Apex Runner", 10, 330);
+  return canvas;
+}
+
 export function GlassBackdrop({ glow, shot }: { glow: string; shot: React.RefObject<Shot> }) {
   const material = useRef<ShaderMaterial>(null);
 
@@ -105,14 +131,27 @@ export function GlassBackdrop({ glow, shot }: { glow: string; shot: React.RefObj
   useEffect(() => {
     const texture = new CanvasTexture(drawName());
     material.current!.uniforms.name.value = texture;
-    return () => texture.dispose();
+    let title: CanvasTexture | undefined;
+    let gone = false;
+    drawTitle().then((canvas) => {
+      if (gone) return;
+      title = new CanvasTexture(canvas);
+      material.current!.uniforms.title.value = title;
+      material.current!.uniforms.titleRatio.value = canvas.width / canvas.height;
+    });
+    return () => {
+      gone = true;
+      texture.dispose();
+      title?.dispose();
+    };
   }, []);
 
   useFrame(({ clock, size }, delta) => {
-    const { time, aspect, glow: current, quiet, sweep } = material.current!.uniforms;
+    const { time, aspect, glow: current, quiet, titleShow, sweep } = material.current!.uniforms;
     time.value = calm ? 0 : clock.elapsedTime;
     sweep.value = calm ? -1 : ((clock.elapsedTime % 6) / 6) * 3 - 0.5; // crosses in 2 seconds, then rests for 4
     quiet.value = shot.current.alone;
+    titleShow.value = shot.current.title;
     aspect.value = size.width / size.height;
     current.value.lerp(new Color(glow), 1 - Math.exp(-5 * delta)); // glide to the new color
   });

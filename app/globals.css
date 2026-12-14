@@ -4,6 +4,7 @@
   --color-background: #0b0f13;
   --color-foreground: #f3f4f5;
   --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-italiana);
 }
 
 html {

@@ -93,7 +93,7 @@ function Shoe({ place, ring, shot, active, calm }: ShoeProps) {
     const size = Math.min(height * 0.4, width * 0.5); // fits both a monitor and a phone
     const next = Math.max(width * 0.33, size * 1.1);
 
-    const { alone, zoom, x, y, turn, tilt, roll, partX, partY, partZ, xray } = shot.current;
+    const { alone, zoom, x, y, turn, tilt, roll, partX, partY, partZ, xray, title } = shot.current;
     const middle = Math.max(0, 1 - distance);
     const phone = width < height;
     // In the engineering story the shoe shrinks to fit the screen on a phone, or on a narrow window
@@ -111,12 +111,13 @@ function Shoe({ place, ring, shot, active, calm }: ShoeProps) {
     spin.current!.rotation.set(tilt * middle, (ring.current.turn + turn) * middle, 0);
     setLook(along(BRIGHTNESS, distance) * (1 - alone * (1 - middle)), xray * middle);
 
-    if (middle < 1) return;
+    // In the ad a narrow screen has text below the shoe instead of beside it, so the shoe moves up
+    const lift = title * MathUtils.clamp((2 - width / height) * 0.2, 0, 0.2);
     // Slide the shoe so the part being explained stays at the chosen spot on the screen
     model.current!.localToWorld(held.set(partX, partY, partZ));
-    spot.current!.position.x += (phone ? 0 : x * width) - held.x;
-    spot.current!.position.y += (phone ? y + 0.07 * alone : y) * height - held.y;
-    spot.current!.position.z -= held.z;
+    spot.current!.position.x += ((phone ? 0 : x * width) - held.x) * alone * middle;
+    spot.current!.position.y += ((phone ? y + 0.07 * alone : y) * height + lift * height - held.y) * middle;
+    spot.current!.position.z -= held.z * alone * middle;
   });
 
   return (

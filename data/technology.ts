@@ -9,4 +9,5 @@ export const parts = [
 // Scroll timing, shared by the text and the 3D shoe so they always move together
 export const FIRST_PART = 2.2;
 export const PART_LENGTH = 2.1;
-export const STORY_LENGTH = FIRST_PART + parts.length * PART_LENGTH + 1.2;
+export const AD_START = FIRST_PART + parts.length * PART_LENGTH;
+export const STORY_LENGTH = AD_START + 2.4;

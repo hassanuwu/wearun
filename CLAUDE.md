@@ -121,6 +121,8 @@ Musa can change your role at any time by saying so.
 - **Engineering story (built, after the shop screen):** the same shoe drops to the center and zooms into foam, carbon plate
   (X-ray), grip and knit. Quiet and minimal: soft gray studio light,
   a thin heading bottom left, one small sentence bottom right, the plate is the only color. Text and timing: `data/technology.ts`. Camera shots: `components/three/techStory.ts`.
+- **Shoe ad (built, end of the story):** "Apex Runner" in Italiana behind the shoe, price, color dots, details, shop link:
+  `components/home/ShoeAd.tsx`. Fonts: Italiana (`font-display`) for names and headings, Geist for the rest.
 - **Draft 1** (smoky studio, one shoe) is kept on the branch `draft-1`.
 - **Next:** rest of Stage 1, in this order: featured sneakers, brand story, footer.
 - **Open:** test on a real phone.

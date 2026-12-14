@@ -142,11 +142,11 @@ export function Hero() {
   );
 
   return (
-    <section ref={section} className="hero relative h-[1640vh] motion-reduce:h-dvh noscript:h-dvh">
+    <section ref={section} className="hero relative h-[1710vh] motion-reduce:h-dvh noscript:h-dvh">
       {/* Two invisible rulers that split the scroll: first the night run, then the engineering story.
           They share one screen height, because the run ends when its bottom reaches the bottom of the screen */}
       <div aria-hidden="true" className="run absolute inset-x-0 top-0 h-[940vh] motion-reduce:hidden noscript:hidden" />
-      <div aria-hidden="true" className="tech absolute inset-x-0 bottom-0 h-[800vh] motion-reduce:hidden noscript:hidden" />
+      <div aria-hidden="true" className="tech absolute inset-x-0 bottom-0 h-[870vh] motion-reduce:hidden noscript:hidden" />
       <div className="sticky top-0 h-dvh overflow-hidden bg-background">
         {/* Forest road, by @thanospal */}
         <div aria-hidden="true" className="road absolute inset-0 origin-[50%_48%] opacity-0">

@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState } from "react";
 import { LiquidButton } from "@/components/home/LiquidButton";
+import { ShoeAd } from "@/components/home/ShoeAd";
 import { TechScene } from "@/components/home/TechScene";
 import { ShoeBoundary } from "@/components/three/ShoeBoundary";
 import { apexRunner } from "@/data/products";
@@ -13,13 +14,15 @@ import { apex } from "@/lib/lettering";
 // The 3D code and the shoe are heavy, so they are downloaded separately, and only in the browser
 const ShoeCanvas = dynamic(() => import("@/components/three/ShoeCanvas"), { ssr: false });
 
+const COUNT = apexRunner.length;
+
 // The last screen of the hero: five colors of the 3D shoe in front of dark glass. Hero.tsx fades it in while you scroll.
 export function ShopScene() {
   const [loaded, setLoaded] = useState(false);
   const [live, setLive] = useState(false);
   const [failed, setFailed] = useState(false); // no 3D on this device, or it crashed: show a picture instead
   const [step, setStep] = useState(0); // counts on past 5 and below 0, so the circle of shoes never has to rewind
-  const shoe = apexRunner[gsap.utils.wrap(0, apexRunner.length, step)];
+  const shoe = apexRunner[gsap.utils.wrap(0, COUNT, step)];
 
   useGSAP(() => {
     // With reduced motion this screen is the first thing you see, so there is no scroll to wait for
@@ -111,6 +114,7 @@ export function ShopScene() {
       </div>
 
       <TechScene />
+      <ShoeAd shoe={shoe} onPick={(place) => setStep(step + gsap.utils.wrap(-COUNT / 2, COUNT / 2, place - step))} />
     </div>
   );
 }

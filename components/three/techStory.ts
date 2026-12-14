@@ -1,4 +1,4 @@
-import { FIRST_PART, PART_LENGTH, STORY_LENGTH } from "@/data/technology";
+import { AD_START, FIRST_PART, PART_LENGTH, STORY_LENGTH } from "@/data/technology";
 import { gsap } from "@/lib/gsap";
 
 // Where the middle shoe is and how it is turned. Scrolling changes these numbers, and the shoe follows them each frame.
@@ -14,6 +14,7 @@ export const startShot = {
   partX: 0,
   partY: 0,
   partZ: 0,
+  title: 0, // 1 = the big elegant name is behind the shoe
   xray: 0, // 1 = see-through, with the carbon plate glowing inside
 };
 export type Shot = typeof startShot;
@@ -46,6 +47,8 @@ export function playTechStory(shot: Shot) {
   story
     .to(shot, { xray: 1, duration: 0.6 }, plate + 0.4)
     .to(shot, { xray: 0, duration: 0.5 }, plate + PART_LENGTH - 0.1)
-    // Pull back to the whole shoe
-    .to(shot, { zoom: 1.1, x: 0, turn: 0, tilt: 0, roll: 0.15, partX: 0, partY: 0, partZ: 0, duration: 1.2 }, STORY_LENGTH - 1.2);
+    // Pull back to the whole shoe for the ad, then hold it there
+    .to(shot, { zoom: 1.3, x: 0, y: -0.09, turn: 0, tilt: 0, roll: 0.3, partX: 0, partY: 0, partZ: 0, duration: 1.2 }, AD_START)
+    .to(shot, { title: 1, duration: 0.8 }, AD_START + 0.5)
+    .to({}, { duration: 0.01 }, STORY_LENGTH - 0.01);
 }
