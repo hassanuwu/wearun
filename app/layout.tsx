@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import { Navbar } from "@/components/layout/Navbar";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,7 +16,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} antialiased`}>
-      <body className="bg-background font-sans text-foreground">{children}</body>
+      <body className="flex min-h-dvh flex-col bg-background font-sans text-foreground">
+        <Navbar />
+        {children}
+      </body>
     </html>
   );
 }

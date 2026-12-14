@@ -114,4 +114,5 @@ Musa can change your role at any time by saying so.
 - **Repo:** https://github.com/hassanuwu/wearun
 - **Live site:** https://wearun.vercel.app (updates on every push to `main`)
 - **Done:** Stage 0 (setup, GitHub, Vercel).
-- **Next:** Stage 1, in this order: navbar, hero, featured sneakers, brand story, footer. Static, no animation.
+- **In progress:** Stage 1. Navbar is built (static; links and icons are placeholders).
+- **Next:** rest of Stage 1, in this order: hero, featured sneakers, brand story, footer. Static, no animation.
