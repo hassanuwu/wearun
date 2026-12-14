@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef } from "react";
+import { ShopScene } from "@/components/home/ShopScene";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 
 // Free photos from Unsplash, listed from farthest to nearest so near ones cover far ones.
@@ -90,11 +91,17 @@ export function Hero() {
           .to(".opening", { "--p": 1, duration: 2, ease: "power2.inOut" }, 3.6)
           // 4. Title up, as the last photos pass
           .from(title.chars, { opacity: 0, duration: 0.3, stagger: scatter }, 15.2)
-          .from(".hero-fade", { autoAlpha: 0, y: 30, duration: 1 }, 16)
           // The road behind it all: fades in, rolls toward you, then dims for the title
           .to(".road", { opacity: 0.6, duration: 2 }, 4.2)
           .to(".road", { scale: 1.6, duration: 13.4, ease: "none" }, 3.6)
-          .to(".road", { opacity: 0.3, duration: 1 }, 15.2);
+          .to(".road", { opacity: 0.3, duration: 1 }, 15.2)
+          // 5. The studio lights come up: the road fades to dark, then the shoe appears and settles
+          .to(".shop", { autoAlpha: 1, duration: 1 }, 17)
+          .from(".shop-studio", { opacity: 0, duration: 1.4, ease: "sine.inOut" }, 17.9)
+          .from(".shop-studio", { scale: 1.2, duration: 2, ease: "power2.out" }, 17.9)
+          .from(".shop-shoe", { autoAlpha: 0, duration: 1, ease: "sine.inOut" }, 17.9)
+          .from(".shop-text", { autoAlpha: 0, y: 30, duration: 0.6, stagger: 0.15 }, 18.6)
+          .to({}, { duration: 0.4 }); // a short rest, so the screen is finished before it scrolls away
 
         // 3. Walk forward: every photo comes closer at the same speed and dissolves just before it passes
         gsap.utils.toArray<HTMLElement>(".frame").forEach((frame, i) => {
@@ -137,8 +144,8 @@ export function Hero() {
   );
 
   return (
-    <section ref={section} className="relative h-[800vh] motion-reduce:h-dvh noscript:h-dvh">
-      <div className="sticky top-0 h-dvh overflow-hidden bg-black">
+    <section ref={section} className="hero relative h-[940vh] motion-reduce:h-dvh noscript:h-dvh">
+      <div className="sticky top-0 h-dvh overflow-hidden bg-background">
         {/* Forest road, by @thanospal */}
         <div aria-hidden="true" className="road absolute inset-0 origin-[50%_48%] opacity-0">
           <Image
@@ -165,33 +172,24 @@ export function Hero() {
         </div>
 
         {/* Soft shadow so the menu stays readable over the photos */}
-        <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-black via-black/70 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-black/80 via-black/40 to-transparent" />
 
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 px-4 text-center">
+        <div className="absolute inset-0 flex items-center justify-center px-4 text-center motion-reduce:sr-only noscript:sr-only">
           <h1 className="hero-title text-6xl leading-[0.9] font-bold tracking-tighter uppercase md:text-[11vw]">
             Run after dark
           </h1>
-          <p className="hero-fade max-w-md text-lg">
-            Sneakers made for the hours when the city goes quiet.
-          </p>
-          <div className="hero-fade">
-            <a
-              href="#collection"
-              className="block rounded-full bg-foreground px-8 py-4 font-medium text-background transition-opacity hover:opacity-80"
-            >
-              Shop the collection
-            </a>
-          </div>
         </div>
 
-        {/* A light wall with the logo cut out of it. Scrolling scales it until you pass through */}
+        <ShopScene />
+
+        {/* A white wall with the logo cut out of it. Scrolling scales it until you pass through */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 motion-reduce:hidden noscript:hidden"
         >
           <svg
             viewBox="0 0 1000 550"
-            className="h-full w-full fill-foreground"
+            className="h-full w-full fill-white"
           >
             {/* Scale the drawing, never the svg: a 20x svg is too big for the graphics card */}
             <g className="origin-center scale-92 md:scale-62">

@@ -5,4 +5,4 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
-export { gsap, SplitText, useGSAP };
+export { gsap, ScrollTrigger, SplitText, useGSAP };
