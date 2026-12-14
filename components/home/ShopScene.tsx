@@ -72,18 +72,6 @@ export function ShopScene() {
 
       {/* Clicks pass through the empty parts of this layer to the shoe, so it can be dragged */}
       <div className="pointer-events-none absolute inset-0 *:pointer-events-auto">
-        <div className="absolute top-[12%] left-4 md:top-[17%] md:left-8">
-          <p className={`shop-text inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs ${glass}`}>
-            <span className="size-2 rounded-full bg-(--glow) transition-colors duration-700" />
-            New collection 2026
-          </p>
-          <h2 className="shop-text mt-4 text-5xl leading-[0.95] font-bold tracking-tight uppercase md:text-[4.6vw]">
-            Chase <br />
-            <span className="text-(--glow) transition-colors duration-700">every</span> <br />
-            mile
-          </h2>
-        </div>
-
         <p
           className={`shop-text absolute top-[59%] left-[61%] hidden rounded-full px-4 py-2 text-sm md:block ${glass}`}
         >
@@ -91,10 +79,10 @@ export function ShopScene() {
         </p>
 
         <div
-          className={`shop-text absolute inset-x-4 bottom-6 flex items-center gap-2 rounded-3xl p-3 pl-4 md:inset-x-auto md:bottom-8 md:left-1/2 md:w-[27rem] md:-translate-x-1/2 md:gap-4 md:pl-5 ${glass}`}
+          className={`shop-text absolute inset-x-4 bottom-6 flex items-center gap-2 rounded-3xl p-3 pl-4 md:bottom-8 md:mx-auto md:w-[27rem] md:gap-4 md:pl-5 ${glass}`}
         >
           <div key={shoe.color} aria-live="polite" className="flex-1 whitespace-nowrap transition-opacity duration-700 starting:opacity-0">
-            <p className="font-bold">Apex Runner</p>
+            <h2 className="font-bold">Apex Runner</h2>
             <p className="text-sm text-white/65">
               {shoe.color} / ${shoe.price}
             </p>
