@@ -1,0 +1,95 @@
+# Premium Sneaker Website: Project Brief
+
+> Context file for Claude Code. Read fully before writing any code.
+
+## 1. What we're building
+A premium, animation-rich sneaker storefront for an **original fictional brand** (name TBD), built as a
+**freelance-style portfolio case study**. Interaction quality inspired by Nike and Apple product pages.
+
+**Goals**
+1. A site that looks like real paid client work.
+2. The developer (Musa) **understands every line** and can explain, change and debug it. This project
+   exists to prove he is not a "vibe coder".
+3. **$0 budget.** Free tiers only.
+
+**Non-goals**
+- No AI/LLM features.
+- No Nike/Apple logos, names, product photos or copied source code. Copy *interaction patterns* only.
+- No backend until Stage 5 (optional).
+
+## 2. Open decision (ask before Stage 1)
+- **Brand vibe:** dark & cinematic / street & bold / clean & luxury / sport & performance.
+- **Brand name.**
+
+## 3. Tech stack
+| Tool | Role | Notes |
+|---|---|---|
+| Next.js (App Router) + TypeScript | Framework, routing | React 19 |
+| Tailwind CSS | Styling | |
+| GSAP + `@gsap/react` (`useGSAP`) | All animation | Free incl. all plugins (ScrollTrigger, SplitText). Register plugins once, top level |
+| React Three Fiber **v9** + three (+ drei) | ONE 3D hero scene only | v9 required for React 19. Add `three` to `transpilePackages` if needed |
+| Vercel (Hobby) | Hosting | Free, non-commercial |
+
+Products come from a local typed data file (`/data/products.ts`). No database before Stage 5.
+
+## 4. Pages
+- **Home:** 3D hero shoe (scroll-driven rotation + drag to spin), featured collection, brand story, footer
+- **Collection:** product grid, filters (category, size, color, price), sort
+- **Product:** image gallery, colorway switcher, size picker, add to cart
+- **Cart:** slide-out drawer (client state, persisted in localStorage)
+
+## 5. Signature interactions
+| Interaction | Difficulty | Stage |
+|---|---|---|
+| Mega dropdown menu | Easy | 2 |
+| Sticky navbar (hide on scroll down, show on up) | Easy | 2 |
+| Product card hover reveal (2nd image, colorways) | Easy | 2 |
+| Fade/slide-in on scroll | Medium | 3 |
+| Colorway switcher with smooth image swap | Medium | 3 |
+| Slide-out cart drawer | Medium | 3 |
+| Pinned scroll storytelling section | Hard | 4 |
+| 3D hero shoe driven by scroll | Hard | 4 |
+
+Principle: **few interactions, executed perfectly.** Restraint over quantity. Must stay smooth on mobile.
+Respect `prefers-reduced-motion`.
+
+## 6. Stages
+0. **Setup:** Next.js + Tailwind + GSAP installed, GitHub repo, deployed "hello world" on Vercel.
+1. **Static landing page:** layout and typography, responsive, no animation yet.
+2. **Collection + product pages:** data file, routing, easy interactions.
+3. **Interactivity:** filters, cart drawer, colorway switcher, scroll reveals.
+4. **Premium layer:** pinned scroll story, 3D hero (needs a CC-licensed `.glb` shoe model, e.g. Sketchfab), performance pass.
+5. **Optional backend:** Neon Postgres (free, scales to zero; preferred over Supabase, which pauses idle free projects),
+   auth, Stripe **test mode** checkout.
+
+Done = deployed, Lighthouse performance ≥ 90 on mobile, no console errors, works on a phone.
+
+## 7. How we work (mandatory)
+- **Claude writes the heavy parts; Musa steers, reviews, tests and tweaks.** Periodically hand Musa a
+  small piece (hover effect, menu) to build solo.
+- **Explain every piece in plain language:** what it does, why, how it connects. Musa is a beginner in web dev.
+- **Small steps.** One component or feature per step. Never generate the whole site at once.
+- **Commit after every step** with a clear message. The Git history is the proof of real work.
+- Check official docs (GSAP, R3F, Next.js) for API details instead of relying on memory.
+
+## 8. Code principles
+- Simple beats complex. Don't overengineer.
+- One correct way to do things. No fallbacks, no duplicate approaches.
+- Fail fast: throw errors when preconditions aren't met.
+- Separation of concerns: one responsibility per function/component.
+- Surgical changes: minimal, focused edits. Fix root causes, not symptoms.
+- Let TypeScript catch errors instead of piling up runtime checks.
+
+## 9. Suggested structure
+```
+app/            # routes: page.tsx, collection/, product/[slug]/
+components/     # ui/, layout/ (Navbar, MegaMenu, Footer), product/, cart/, three/
+data/           # products.ts
+lib/            # gsap.ts (plugin registration), cart store
+public/         # images, models/shoe.glb
+```
+
+## 10. First session
+1. Ask the open decisions in section 2.
+2. Stage 0: scaffold, install, push to GitHub, deploy to Vercel.
+3. Build the Navbar (static) and explain it line by line.
