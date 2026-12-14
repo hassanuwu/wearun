@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState } from "react";
+import { LiquidButton } from "@/components/home/LiquidButton";
 import { ShoeBoundary } from "@/components/three/ShoeBoundary";
 import { apexRunner } from "@/data/products";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
@@ -14,7 +15,6 @@ const ShoeCanvas = dynamic(() => import("@/components/three/ShoeCanvas"), { ssr:
 // Dark glass: see-through white, a blur of whatever is behind it, and a bright top edge
 const glass =
   "border border-white/15 bg-white/8 shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_32px_rgb(0_0_0/0.35)] backdrop-blur-xl";
-const arrow = "size-11 rounded-full border border-white/20 transition-colors hover:bg-white/15";
 
 // The last screen of the hero: five colors of the 3D shoe in front of dark glass. Hero.tsx fades it in while you scroll.
 export function ShopScene() {
@@ -79,8 +79,23 @@ export function ShopScene() {
 
       {/* Clicks pass through the empty parts of this layer to the shoe, so it can be dragged */}
       <div className="pointer-events-none absolute inset-0 *:pointer-events-auto">
+        {/* The wave pattern the liquid buttons use to bend the background */}
+        <svg className="absolute size-0" aria-hidden="true">
+          <filter id="liquid">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="4" />
+            <feDisplacementMap in="SourceGraphic" scale="70" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
+
+        <div className="shop-text absolute top-[69%] left-4 md:top-[42%] md:left-[5%]">
+          <LiquidButton label="Previous color" flip onClick={() => setStep(step - 1)} />
+        </div>
+        <div className="shop-text absolute top-[69%] right-4 md:top-[42%] md:right-[5%]">
+          <LiquidButton label="Next color" onClick={() => setStep(step + 1)} />
+        </div>
+
         <div
-          className={`shop-text absolute inset-x-4 bottom-6 flex items-center gap-2 rounded-3xl p-3 pl-4 md:bottom-8 md:mx-auto md:w-[27rem] md:gap-4 md:pl-5 ${glass}`}
+          className={`shop-text absolute inset-x-4 bottom-6 flex items-center gap-2 rounded-3xl p-3 pl-4 md:bottom-8 md:mx-auto md:w-80 md:pl-5 ${glass}`}
         >
           <div key={shoe.color} aria-live="polite" className="flex-1 whitespace-nowrap transition-opacity duration-700 starting:opacity-0">
             <h2 className="font-bold">Apex Runner</h2>
@@ -88,12 +103,6 @@ export function ShopScene() {
               {shoe.color} / ${shoe.price}
             </p>
           </div>
-          <button type="button" aria-label="Previous color" onClick={() => setStep(step - 1)} className={arrow}>
-            ←
-          </button>
-          <button type="button" aria-label="Next color" onClick={() => setStep(step + 1)} className={arrow}>
-            →
-          </button>
           <a
             href="#collection"
             className="rounded-2xl bg-white px-4 py-3 text-sm font-medium whitespace-nowrap md:px-5 text-background transition-opacity hover:opacity-80"
