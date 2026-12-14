@@ -162,6 +162,7 @@ export function Hero() {
                 alt=""
                 fill
                 loading={depth ? "lazy" : "eager"}
+                fetchPriority={photo === opening.photo ? "high" : "auto"} // it fills the first screen, so it goes first
                 sizes={photo === opening.photo || push === "0vw" ? "100vw" : "(min-width: 768px) 35vw, 60vw"}
                 className="object-cover"
               />
