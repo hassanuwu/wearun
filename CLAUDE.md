@@ -124,7 +124,11 @@ Musa can change your role at any time by saying so.
 - **Shoe ad (built, end of the story):** "Apex Runner" in Italiana behind the shoe, price, color dots, details, shop link:
   `components/home/ShoeAd.tsx`. Fonts: Italiana (`font-display`) for names and headings, Geist for the rest.
 - **Draft 1** (smoky studio, one shoe) is kept on the branch `draft-1`.
-- **Next:** rest of Stage 1, in this order: featured sneakers, brand story, footer.
+- **Next (Musa, 2026-12-14):** the main landing page is done, the next step is a Shopify store with men's and women's shoes.
+  Not decided yet: how it connects to this site, and what it costs (the budget is $0, so check that first).
+- **Also left from Stage 1:** featured sneakers, brand story, footer. The shop buttons lead nowhere yet.
+- **Shop photos:** 282 openly licensed photos were collected in a temporary folder, none are in the project. Many are not
+  product shots or show real brands, and 150 need a photographer credit. Check each one before using it.
 - **Open:** test on a real phone.
 - **Testing tip:** keep the site open in one place only. Two copies of the 3D share the graphics chip and stutter.
 - **Tried and rejected for the story:** glass text cards with dots and lines ("AI slop"), the thin ring behind the shoe,
