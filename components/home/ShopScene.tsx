@@ -5,8 +5,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { ShoeBoundary } from "@/components/three/ShoeBoundary";
 import { apexRunner } from "@/data/products";
-import { display } from "@/lib/fonts";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { apex } from "@/lib/lettering";
 
 // The 3D code and the shoe are heavy, so they are downloaded separately, and only in the browser
 const ShoeCanvas = dynamic(() => import("@/components/three/ShoeCanvas"), { ssr: false });
@@ -54,11 +54,12 @@ export function ShopScene() {
       >
         {failed ? (
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,color-mix(in_srgb,var(--glow)_35%,transparent),transparent_60%)]">
-            <p
-              className={`absolute inset-x-0 top-[17vh] text-center text-[min(32vw,52vh)] leading-none text-(--glow)/50 ${display.className}`}
+            <svg
+              viewBox={`0 0 ${apex.width} ${apex.height}`}
+              className="absolute inset-x-[8%] top-[11%] mx-auto max-h-[44%] fill-(--glow)/50"
             >
-              APEX
-            </p>
+              <path d={apex.path} />
+            </svg>
             <Image
               src={`/images/apex-${shoe.color.toLowerCase()}.webp`}
               alt=""
