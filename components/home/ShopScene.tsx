@@ -1,17 +1,24 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { useState } from "react";
-import { ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { apexRunner } from "@/data/products";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 // The 3D code and the shoe are heavy, so they are downloaded separately, and only in the browser
 const ShoeCanvas = dynamic(() => import("@/components/three/ShoeCanvas"), { ssr: false });
 
-// The last screen of the hero: the 3D shoe in a dark, smoky studio. Hero.tsx fades it in while you scroll.
+// Dark glass: see-through white, a blur of whatever is behind it, and a bright top edge
+const glass =
+  "border border-white/15 bg-white/8 shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_32px_rgb(0_0_0/0.35)] backdrop-blur-xl";
+const arrow = "size-11 rounded-full border border-white/20 transition-colors hover:bg-white/15";
+
+// The last screen of the hero: five colors of the 3D shoe in front of dark glass. Hero.tsx fades it in while you scroll.
 export function ShopScene() {
   const [loaded, setLoaded] = useState(false);
   const [live, setLive] = useState(false);
+  const [step, setStep] = useState(0); // counts on past 5 and below 0, so the circle of shoes never has to rewind
+  const shoe = apexRunner[gsap.utils.wrap(0, apexRunner.length, step)];
 
   useGSAP(() => {
     // With reduced motion this screen is the first thing you see, so there is no scroll to wait for
@@ -32,59 +39,61 @@ export function ShopScene() {
   });
 
   return (
-    <div className="shop invisible absolute inset-0 overflow-hidden bg-background motion-reduce:visible noscript:visible">
-      {/* The mask fades the top and bottom of the picture into the page. On phones it is zoomed in on the shoe */}
-      <div className="absolute top-[12%] left-[-62vw] aspect-[1166/564] w-[185vw] mask-y-from-80% mask-y-to-100% md:top-1/2 md:right-0 md:left-auto md:w-[max(100vw,150vh)] md:-translate-y-1/2">
-        <Image
-          src="/images/studio.webp"
-          alt=""
-          fill
-          sizes="(min-width: 768px) 100vw, 185vw"
-          className="shop-studio object-cover"
-        />
-      </div>
-
+    <div
+      style={{ "--glow": shoe.glow } as React.CSSProperties}
+      className="shop invisible absolute inset-0 overflow-hidden bg-background motion-reduce:visible noscript:visible"
+    >
       <div
         role="img"
-        aria-label="White and grey Wearun Apex Runner shoe in 3D. Drag to spin it."
-        className="shop-shoe absolute inset-x-0 top-[10%] h-[48%] md:inset-y-0 md:left-[34%] md:h-auto"
+        aria-label={`Wearun Apex Runner in ${shoe.color}, in 3D. Drag to spin it.`}
+        className="shop-shoe absolute inset-0 cursor-grab active:cursor-grabbing"
       >
-        <div className="absolute bottom-[14%] left-[22%] h-[5%] w-[56%] rounded-[50%] bg-black/70 blur-2xl" />
-        {loaded && <ShoeCanvas live={live} />}
+        {loaded && <ShoeCanvas live={live} step={step} />}
       </div>
 
-      <div className="absolute inset-x-4 bottom-10 md:inset-x-8 md:top-[38%] md:bottom-auto md:max-w-[36%]">
-        <p className="shop-text text-xs uppercase">
-          <span className="mr-3 inline-block rounded-md border border-white/20 bg-white/10 px-2.5 py-1.5">
-            New arrival / SS26
-          </span>
-          <span className="text-white/60">Series 01</span>
+      {/* Clicks pass through the empty parts of this layer to the shoe, so it can be dragged */}
+      <div className="pointer-events-none absolute inset-0 *:pointer-events-auto">
+        <div className="absolute top-[12%] left-4 md:top-[17%] md:left-8">
+          <p className={`shop-text inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs ${glass}`}>
+            <span className="size-2 rounded-full bg-(--glow) transition-colors duration-700" />
+            New collection 2026
+          </p>
+          <h2 className="shop-text mt-4 text-5xl leading-[0.95] font-bold tracking-tight uppercase md:text-[4.6vw]">
+            Chase <br />
+            <span className="text-(--glow) transition-colors duration-700">every</span> <br />
+            mile
+          </h2>
+        </div>
+
+        <p
+          className={`shop-text absolute top-[59%] left-[61%] hidden rounded-full px-4 py-2 text-sm md:block ${glass}`}
+        >
+          Carbon plate / 185g
         </p>
-        <h2 className="shop-text mt-5 text-4xl leading-none font-bold tracking-tight uppercase md:text-[3.6vw] md:whitespace-nowrap">
-          The Apex Runner
-        </h2>
-        <p className="shop-text mt-3 text-sm text-white/70 uppercase md:text-[1.1vw]">
-          Engineered for uncompromising speed &amp; luxury.
-        </p>
-        <div className="shop-text mt-6 flex flex-wrap gap-3 text-sm font-medium uppercase">
+
+        <div
+          className={`shop-text absolute inset-x-4 bottom-6 flex items-center gap-2 rounded-3xl p-3 pl-4 md:inset-x-auto md:bottom-8 md:left-1/2 md:w-[27rem] md:-translate-x-1/2 md:gap-4 md:pl-5 ${glass}`}
+        >
+          <div key={shoe.color} aria-live="polite" className="flex-1 whitespace-nowrap transition-opacity duration-700 starting:opacity-0">
+            <p className="font-bold">Apex Runner</p>
+            <p className="text-sm text-white/65">
+              {shoe.color} / ${shoe.price}
+            </p>
+          </div>
+          <button type="button" aria-label="Previous color" onClick={() => setStep(step - 1)} className={arrow}>
+            ←
+          </button>
+          <button type="button" aria-label="Next color" onClick={() => setStep(step + 1)} className={arrow}>
+            →
+          </button>
           <a
             href="#collection"
-            className="rounded-lg bg-white px-5 py-3 text-background transition-opacity hover:opacity-80"
+            className="rounded-2xl bg-white px-4 py-3 text-sm font-medium whitespace-nowrap md:px-5 text-background transition-opacity hover:opacity-80"
           >
-            Explore the collection
-          </a>
-          <a
-            href="#story"
-            className="rounded-lg border border-white/30 px-5 py-3 transition-colors hover:bg-white hover:text-background"
-          >
-            Discover innovation
+            Shop now
           </a>
         </div>
       </div>
-
-      <p className="shop-text absolute right-8 bottom-8 hidden text-xs text-white/60 uppercase md:block">
-        Carbon plate / 185g / Responsive cushioning
-      </p>
     </div>
   );
 }

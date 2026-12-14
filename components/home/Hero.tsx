@@ -95,10 +95,8 @@ export function Hero() {
           .to(".road", { opacity: 0.6, duration: 2 }, 4.2)
           .to(".road", { scale: 1.6, duration: 13.4, ease: "none" }, 3.6)
           .to(".road", { opacity: 0.3, duration: 1 }, 15.2)
-          // 5. The studio lights come up: the road fades to dark, then the shoe appears and settles
+          // 5. The road fades to dark, then the shoes and the glass appear
           .to(".shop", { autoAlpha: 1, duration: 1 }, 17)
-          .from(".shop-studio", { opacity: 0, duration: 1.4, ease: "sine.inOut" }, 17.9)
-          .from(".shop-studio", { scale: 1.2, duration: 2, ease: "power2.out" }, 17.9)
           .from(".shop-shoe", { autoAlpha: 0, duration: 1, ease: "sine.inOut" }, 17.9)
           .from(".shop-text", { autoAlpha: 0, y: 30, duration: 0.6, stagger: 0.15 }, 18.6)
           .to({}, { duration: 0.4 }); // a short rest, so the screen is finished before it scrolls away
