@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { apexRunner } from "@/data/products";
+import { ColorDots } from "@/components/product/ColorDots";
+import type { apexRunner } from "@/data/products";
 
 const details = [
   ["Weight", "185 g"],
@@ -37,21 +38,7 @@ export function ShoeAd({ shoe, onPick }: ShoeAdProps) {
           </p>
         </div>
         <div className="pointer-events-auto -mx-2 mt-4 flex justify-between">
-          {apexRunner.map(({ color, tint }, place) => (
-            <button
-              key={color}
-              type="button"
-              aria-label={color}
-              aria-pressed={color === shoe.color}
-              onClick={() => onPick(place)}
-              className="group grid size-11 cursor-pointer place-items-center rounded-full"
-            >
-              <span
-                style={{ background: tint }}
-                className="size-5 rounded-full ring-1 ring-white/25 outline-1 outline-offset-4 outline-transparent transition group-hover:scale-110 group-aria-pressed:outline-white"
-              />
-            </button>
-          ))}
+          <ColorDots picked={shoe.color} onPick={onPick} />
         </div>
         <Link
           href="/shop?type=running#products"

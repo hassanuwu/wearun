@@ -14,7 +14,7 @@ export function MegaMenu() {
   const close = () => setOpen(null);
 
   return (
-    // data-solid makes the navbar white (globals.css): on every page except home, and while a panel is open
+    // data-solid makes the navbar dark (globals.css): on every page except home, and while a panel is open
     <nav
       data-solid={isStore || open ? "" : undefined}
       aria-label="Main"
@@ -56,7 +56,7 @@ function Panel({ label, href, group, onPick }: PanelProps) {
       .map(({ id, name }) => ({ label: name, href: `${href}#${id}` }));
 
   return (
-    <div className="absolute inset-x-0 top-full flex justify-center gap-10 border-t border-black/10 bg-white px-8 py-10 text-sm font-normal text-background transition-opacity duration-200 lg:gap-16 starting:opacity-0">
+    <div className="absolute inset-x-0 top-full flex justify-center gap-10 border-t border-white/10 bg-background px-8 py-10 text-sm font-normal text-foreground transition-opacity duration-200 lg:gap-16 starting:opacity-0">
       <Column
         title="Shop"
         onPick={onPick}
@@ -89,10 +89,10 @@ function Column({ title, items, onPick }: ColumnProps) {
   return (
     <div>
       <p className="font-medium">{title}</p>
-      <ul className="mt-2 text-black/60">
+      <ul className="mt-2 text-white/60">
         {items.map(({ label, href }) => (
           <li key={label}>
-            <Link href={href} onClick={onPick} className="block py-1.5 transition-colors hover:text-black">
+            <Link href={href} onClick={onPick} className="block py-1.5 transition-colors hover:text-white">
               {label}
             </Link>
           </li>

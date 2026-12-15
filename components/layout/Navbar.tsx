@@ -20,7 +20,7 @@ export function Navbar() {
       <MegaMenu />
 
       <div className="flex flex-1 items-center justify-end">
-        <SearchField className="mx-3 hidden h-9 w-32 lg:flex xl:w-42" />
+        <SearchField className="mx-3 hidden h-9 w-42 md:flex lg:w-32 xl:w-42" />
         {/* shortcut: favorites and the bag do nothing yet, the cart drawer comes with the product pages */}
         <button type="button" aria-label="Favorites" className="p-2.5">
           <svg viewBox="0 0 24 24" className="size-6 fill-none stroke-current stroke-[1.5]" aria-hidden="true">

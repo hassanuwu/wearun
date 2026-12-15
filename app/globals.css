@@ -15,13 +15,56 @@ html {
 .navbar {
   @apply fixed inset-x-0 top-0 z-40 mix-blend-difference;
 }
-/* Plain white on the store pages and while the big menu is open, because blending would mess up the photos */
+/* Plain dark on the store pages and while the big menu is open, because blending would mess up the photos */
 .navbar:has([data-solid]) {
-  @apply bg-white text-background mix-blend-normal;
+  @apply bg-background text-foreground mix-blend-normal;
 }
-/* Under the gray bar the navbar starts in its own row and sticks to the top once you scroll past the bar */
+/* Under the black bar the navbar starts in its own row and sticks to the top once you scroll past the bar */
 .utility-bar + .navbar {
   @apply sticky;
+  box-shadow: 0 -2px var(--color-background); /* hides a hairline of page that can show above it */
+}
+
+/* The light behind the shoe on the store pages. --aura is the color of the chosen shoe.
+   Registering it as a color lets the browser fade from one color to the next */
+@property --aura {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #b4c3da;
+}
+.aura {
+  transition: --aura 1s ease-out;
+}
+.aura-light {
+  background:
+    radial-gradient(38% 46% at 50% 50%, color-mix(in oklab, var(--aura) 85%, white), transparent 72%),
+    radial-gradient(70% 80% at 50% 58%, var(--aura), transparent 75%);
+  animation: breathe 7s ease-in-out infinite alternate;
+}
+.float {
+  animation: float 6s ease-in-out infinite alternate;
+}
+.sale-strip {
+  animation: sale-strip 40s linear infinite;
+}
+
+@keyframes breathe {
+  from {
+    filter: brightness(0.75);
+  }
+}
+@keyframes float {
+  from {
+    transform: translateY(1.5%) rotate(-1.5deg);
+  }
+  to {
+    transform: translateY(-2.5%) rotate(1deg);
+  }
+}
+@keyframes sale-strip {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* Liquid glass: a drop that bends what is behind it, shines at the rim and slowly changes shape.
@@ -69,6 +112,11 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .aura-light,
+  .float,
+  .sale-strip {
+    animation: none;
+  }
   .liquid {
     animation: none;
     border-radius: 50%;

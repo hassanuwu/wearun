@@ -130,9 +130,11 @@ Musa can change your role at any time by saying so.
   `public/images/store` add a color, and the menu, tiles, filter and footer follow.
 - **Big photos between the products (Musa's own pictures of the WR shoe):** `components/product/Moments.tsx`. The rain photo grows from a card to
   the full screen after 4 products, the gravel photo is a tall tile after 12. They show with the filters All and Running only. Products rise in on scroll (`ProductGrid.tsx`).
-- **Store header (Musa wanted the layout of a big sneaker store, with our own names):** gray bar (`UtilityBar.tsx`, not on the homepage), navbar with all types,
-  search and icons, gray sale line, then the page title with links beside it. Search is `?q=black`, sale is `?type=sale`: a lower price plus `was` in `data/products.ts`.
+- **Store header (Musa wanted the layout of a big sneaker store, with our own names):** black bar (`UtilityBar.tsx`, not on the homepage), dark navbar with all types,
+  search and icons. Search is `?q=black`, sale is `?type=sale`: a lower price plus `was` in `data/products.ts`.
   Find a Store, Help, Join Us, Sign In, the heart and the bag do nothing yet.
+- **Top of the store pages (Musa found the white version too plain):** `components/product/StoreHero.tsx`. The Apex Runner floats in front of the huge page name in a
+  glow of its own color (`--aura` in `globals.css`). Men opens in Cobalt, Women in Ember, Shop all in Pine. The color buttons (`ColorDots.tsx`) are shared with the shoe ad. Below it a moving sale line.
 - **Where the store pictures come from:** Drift, Court Low, Retro 74 and Form were made in Higgsfield (Musa approved up to 16 credits, 4 used, the
   account has a daily limit), other colors are recolored copies. Glow shoes, Night Cap and Shades are CC0 photos (rawpixel, StockSnap, Flickr), no credit needed.
 - **Still to make in Higgsfield** (1:1 pair on light gray, no logos): trail shoes, slides, boots, then clothing (hoodie, tee, shorts, socks).

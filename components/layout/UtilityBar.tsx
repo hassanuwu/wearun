@@ -4,13 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { apex } from "@/lib/lettering";
 
-// The thin gray row above the navbar, on every page except home.
+// The thin black row above the navbar, on every page except home.
 // It scrolls away while the navbar under it stays (see .utility-bar in globals.css)
 export function UtilityBar() {
   if (usePathname() === "/") return null;
 
   return (
-    <div className="utility-bar hidden h-9 items-center justify-between bg-[#f5f5f5] px-8 text-xs font-medium text-background lg:flex">
+    <div className="utility-bar hidden h-9 items-center justify-between bg-black px-8 text-xs font-medium text-foreground lg:flex">
       {/* Our two own lines: the Apex Runner and the Glow shoes */}
       <div className="flex items-center gap-6">
         <Link href="/shop?q=apex#products" aria-label="Apex Runner" className="hover:opacity-60">
