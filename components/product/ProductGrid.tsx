@@ -38,24 +38,37 @@ export function ProductGrid({ products, picked, search = "" }: ProductGridProps)
 
   // Products below the screen rise in when you reach them. The ones you already see stay put, so nothing flickers
   useGSAP(
-    () => {
+    (_, contextSafe) => {
       gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-        const cards = gsap.utils.toArray<HTMLElement>(".product", list.current);
-        for (const card of cards.filter((card) => !seen.current.has(card))) {
-          if (card.getBoundingClientRect().top <= window.innerHeight) {
-            seen.current.add(card);
-            continue;
-          }
-          gsap.from(card, {
-            opacity: 0,
-            y: 24,
+        const cards = gsap.utils.toArray<HTMLElement>(".product", list.current).filter((card) => !seen.current.has(card));
+        const waiting = cards.filter((card) => card.getBoundingClientRect().top > window.innerHeight);
+        for (const card of cards) if (!waiting.includes(card)) seen.current.add(card);
+        if (waiting.length === 0) return;
+        gsap.set(waiting, { opacity: 0, y: 24 });
+
+        const rise = contextSafe!((card: HTMLElement) => {
+          gsap.to(card, {
+            opacity: 1,
+            y: 0,
             duration: 0.9,
             delay: card.offsetLeft / window.innerWidth / 3, // left to right, like a small wave
             ease: "power3.out",
             onComplete: () => void seen.current.add(card),
-            scrollTrigger: { trigger: card, start: "top 92%", once: true },
           });
-        }
+        });
+        // One watcher for all cards. A ScrollTrigger per card blocked phones for a third of a second
+        const watcher = new IntersectionObserver(
+          (entries) => {
+            for (const { isIntersecting, target } of entries) {
+              if (!isIntersecting) continue;
+              watcher.unobserve(target);
+              rise(target as HTMLElement);
+            }
+          },
+          { rootMargin: "0px 0px -8% 0px" },
+        );
+        for (const card of waiting) watcher.observe(card);
+        return () => watcher.disconnect();
       });
     },
     { dependencies: [current, search], revertOnUpdate: true },

@@ -39,7 +39,10 @@ export function StorePage({ title, group }: StorePageProps) {
           ))}
         </div>
 
-        <section id="products" aria-label="Products" className="scroll-mt-16 pt-10">
+        <section id="products" aria-labelledby="products-title" className="scroll-mt-16 pt-10">
+          <h2 id="products-title" className="sr-only">
+            Products
+          </h2>
           {/* The filter is only known in the browser, so the ready-made page shows every product first */}
           <Suspense fallback={<ProductGrid products={products} picked={null} />}>
             <FilteredProducts products={products} />
