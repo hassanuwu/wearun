@@ -50,7 +50,7 @@ export const infoSections: { title: string; pages: InfoPage[] }[] = [
       {
         slug: "shipping",
         title: "Shipping and Delivery",
-        intro: "Nothing is shipped, because nothing here is for sale. No order can be placed on this site.",
+        intro: "Nothing is shipped, because nothing here is for sale. You can fill a bag, but no order can be placed on this site.",
       },
       {
         slug: "returns",
@@ -120,6 +120,7 @@ export const infoSections: { title: string; pages: InfoPage[] }[] = [
         title: "Privacy Policy",
         intro: "We do not ask for your name, email or payment details, and the site has no accounts.",
         details: {
+          "Bag and favorites": "The products in your bag and your favorites are saved in your own browser. We never receive them. Remove them on the site, or clear your browser data.",
           "What you type": "The words you search for are put in the page address, so they can appear in your browser history and in the host's logs.",
           Hosting: "The site runs on Vercel. Like any web host, it can process technical data such as your IP address and browser type to deliver the pages and keep them safe.",
           "Tracking and ads": "We add no analytics, no ads and no tracking.",
@@ -128,7 +129,7 @@ export const infoSections: { title: string; pages: InfoPage[] }[] = [
       {
         slug: "cookies",
         title: "Cookies",
-        intro: "Wearun sets no cookies of its own, so there is no cookie banner to click away.",
+        intro: "Wearun sets no cookies of its own. Your bag and favorites are saved in your browser's own storage, and only there.",
       },
     ],
   },

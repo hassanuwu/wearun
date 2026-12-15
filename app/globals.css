@@ -48,6 +48,55 @@ html {
   animation: sale-strip 40s linear infinite;
 }
 
+/* Next to the pictures. It sticks by its bottom, so you can always reach the end of it.
+   On a very tall screen it fits completely and sticks by its top */
+@media (min-width: 48rem) {
+  .buy-panel {
+    position: sticky;
+    bottom: 2rem;
+    align-self: end;
+  }
+}
+@media (min-width: 48rem) and (min-height: 80rem) {
+  .buy-panel {
+    top: 5rem;
+    bottom: auto;
+    align-self: start;
+  }
+}
+
+/* Dialogs fade or slide in and out. allow-discrete keeps them on screen until the way out is finished */
+.drawer,
+.viewer {
+  opacity: 0;
+  transition:
+    opacity 0.4s,
+    translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    display 0.5s allow-discrete,
+    overlay 0.5s allow-discrete;
+}
+.drawer {
+  translate: 100%;
+}
+.drawer[open],
+.viewer[open] {
+  opacity: 1;
+  translate: 0;
+}
+@starting-style {
+  .drawer[open],
+  .viewer[open] {
+    opacity: 0;
+  }
+  .drawer[open] {
+    translate: 100%;
+  }
+}
+.drawer::backdrop,
+.viewer::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
 @keyframes breathe {
   from {
     filter: brightness(0.75);
@@ -116,6 +165,10 @@ html {
   .float,
   .sale-strip {
     animation: none;
+  }
+  .drawer,
+  .viewer {
+    transition: none;
   }
   .liquid {
     animation: none;

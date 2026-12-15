@@ -106,7 +106,7 @@ export function ShopScene() {
             </p>
           </div>
           <Link
-            href="/shop?type=running#products"
+            href={`/product/apex-${shoe.color.toLowerCase()}`}
             className="rounded-2xl bg-white px-4 py-3 text-sm font-medium whitespace-nowrap md:px-5 text-background transition-opacity hover:opacity-80"
           >
             Shop now

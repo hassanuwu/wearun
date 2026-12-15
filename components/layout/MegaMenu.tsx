@@ -53,7 +53,7 @@ function Panel({ label, href, group, onPick }: PanelProps) {
   const nameLinks = (accessories: boolean) =>
     names
       .filter(({ type }) => (type === "Accessories") === accessories)
-      .map(({ id, name }) => ({ label: name, href: `${href}#${id}` }));
+      .map(({ id, name }) => ({ label: name, href: `/product/${id}` }));
 
   return (
     <div className="absolute inset-x-0 top-full flex justify-center gap-10 border-t border-white/10 bg-background px-8 py-10 text-sm font-normal text-foreground transition-opacity duration-200 lg:gap-16 starting:opacity-0">

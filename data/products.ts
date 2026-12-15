@@ -9,7 +9,7 @@ export const apexRunner = [
 
 export type Group = "men" | "women";
 
-// One card in the store. id is also the name of the picture and the place a menu link jumps to
+// One card in the store. id is also the name of the picture and the address of its page: /product/drift-sky
 export type Product = {
   id: string;
   name: string;
@@ -59,6 +59,11 @@ const products: Product[] = [
     }),
   ),
 ];
+
+export const productById = (id: string) => products.find((product) => product.id === id);
+
+// The Apex pictures have no background, so they need a floor color and air around them
+export const isCutout = ({ image }: Product) => image.startsWith("/images/apex");
 
 // The products of one group, in the order of the types list. No group means everything
 export function productsFor(group?: Group) {

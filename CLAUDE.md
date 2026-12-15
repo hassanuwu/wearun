@@ -114,7 +114,7 @@ Musa can change your role at any time by saying so.
 - **Repo:** https://github.com/hassanuwu/wearun
 - **Live site:** https://wearun.vercel.app (updates on every push to `main`)
 - **Done:** Stage 0 (setup, GitHub, Vercel).
-- **In progress:** Stage 1 and 2. Navbar, hero and store pages are built (the bag is a placeholder).
+- **In progress:** Stage 1 and 2. Navbar, hero, store pages, product pages, bag and favorites are built.
 - **Hero (decided: draft 2):** white opening with a W window, a scroll-driven night run through photos, then the shop
   screen: five colors of our own 3D shoe, sliced APEX letters on dark ribbed glass, liquid glass arrow buttons.
   If 3D fails, a picture of the shoe shows instead. Parts of Stages 3 (color switcher) and 4 (3D, scroll story) are done early.
@@ -132,16 +132,20 @@ Musa can change your role at any time by saying so.
   the full screen after 4 products, the gravel photo is a tall tile after 12. They show with the filters All and Running only. Products rise in on scroll (`ProductGrid.tsx`).
 - **Store header (Musa wanted the layout of a big sneaker store, with our own names):** black bar (`UtilityBar.tsx`, not on the homepage), dark navbar with all types,
   search and icons. Search is `?q=black`, sale is `?type=sale`: a lower price plus `was` in `data/products.ts`.
-  The heart and the bag do nothing yet.
+- **Product pages (layout of a big sneaker store):** `/product/drift-sky`, one per color, all from `app/product/[slug]/page.tsx`. Texts, sizes, sold out sizes and the
+  picture list are in `data/details.ts`: a new model needs an entry there or the build stops. Pictures: `Gallery.tsx` (click = full screen), the rest: `BuyPanel.tsx`.
+  Only the Apex Runner has real angles (`public/images/apex`, rendered from our own 3D shoe). The others show one photo and two close views of it.
+- **Bag and favorites:** saved in the browser (`lib/stored.ts`, `lib/bag.ts`, `lib/favorites.ts`), only the product id, size and count. The drawer is `components/bag/BagDrawer.tsx`,
+  the heart opens `/favorites`. The checkout button is off until Stage 5.
 - **Footer and text pages (layout of a big sneaker store):** `components/layout/Footer.tsx`. Terms, privacy, about, help and the rest are all in
   `data/info.ts`: one entry there adds the page (`/info/terms`) and its footer link. Join Us and Sign In open the Membership page, there are no accounts.
-  Update the shipping, returns, payment, privacy and cookies texts when the cart, accounts or checkout are built.
+  Update the shipping, returns, payment, privacy and cookies texts when accounts or checkout are built.
 - **Top of the store pages (Musa found the white version too plain):** `components/product/StoreHero.tsx`. The Apex Runner floats in front of the huge page name in a
   glow of its own color (`--aura` in `globals.css`). Men opens in Cobalt, Women in Ember, Shop all in Pine. The color buttons (`ColorDots.tsx`) are shared with the shoe ad. Below it a moving sale line.
 - **Where the store pictures come from:** Drift, Court Low, Retro 74 and Form were made in Higgsfield (Musa approved up to 16 credits, 4 used, the
   account has a daily limit), other colors are recolored copies. Glow shoes, Night Cap and Shades are CC0 photos (rawpixel, StockSnap, Flickr), no credit needed.
 - **Still to make in Higgsfield** (1:1 pair on light gray, no logos): trail shoes, slides, boots, then clothing (hoodie, tee, shorts, socks).
-- **Next:** product pages with sizes, cart drawer. Cards and the bag do nothing yet.
+- **Next:** real side and back photos for the shoes that have only one photo.
 - **Shopify (not decided):** a free development store could hold the products behind this site. Check first that its password page does not block a test checkout.
 - **Also left from Stage 1:** brand story.
 - **Shop photos:** 282 openly licensed photos were collected in a temporary folder, none are in the project. Many are not

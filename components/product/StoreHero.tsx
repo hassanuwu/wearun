@@ -114,7 +114,9 @@ export function StoreHero({ title, group }: { title: string; group?: Group }) {
         </nav>
         <div className="flex items-center justify-between gap-6">
           <p aria-live="polite" className="text-sm">
-            Apex Runner in {shoe.color}, ${shoe.price}
+            <Link href={`/product/apex-${shoe.color.toLowerCase()}`} className="underline underline-offset-4 hover:opacity-70">
+              Apex Runner in {shoe.color}, ${shoe.price}
+            </Link>
           </p>
           <div className="-mr-3 flex">
             <ColorDots picked={shoe.color} onPick={setPlace} />

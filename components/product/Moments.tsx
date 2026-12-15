@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 
 // The big photos between the products. Both show the Apex Runner in Blackout.
-// shortcut: they are not links yet, point them to the shoe when the product pages exist
 
 // The wide photo starts as a card between the rows and grows until it fills the screen
 export function RainMoment() {
@@ -42,7 +42,9 @@ export function RainMoment() {
         <div className="absolute inset-0 bg-linear-to-b from-black/60 via-transparent to-black/40 md:bg-linear-to-tl md:from-black/70 md:via-transparent md:to-transparent" />
         <div className="absolute inset-x-4 top-10 md:top-auto md:right-8 md:bottom-10 md:left-auto md:w-[38vw] md:text-right">
           <h2 className="rain-title font-display text-5xl leading-none text-balance md:text-[5.5vw]">Rain is part of the run</h2>
-          <p className="rain-text mt-4 text-sm">Apex Runner in Blackout, $169</p>
+          <Link href="/product/apex-blackout" className="rain-text mt-4 inline-block text-sm underline underline-offset-4">
+            Apex Runner in Blackout, $169
+          </Link>
         </div>
       </div>
     </li>
@@ -80,7 +82,9 @@ export function GravelMoment() {
       </div>
       <div className="absolute inset-x-0 top-0 bg-linear-to-b from-black/75 to-transparent p-5 pb-32 md:p-8 md:pb-40">
         <h2 className="max-w-[12ch] font-display text-4xl leading-none md:text-6xl">Leave the road behind</h2>
-        <p className="mt-3 text-sm">Made for road and gravel</p>
+        <Link href="/product/apex-blackout" className="mt-3 inline-block text-sm underline underline-offset-4">
+          Apex Runner, made for road and gravel
+        </Link>
       </div>
     </li>
   );

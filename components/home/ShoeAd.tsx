@@ -6,7 +6,7 @@ const details = [
   ["Weight", "185 g"],
   ["Heel", "38 mm"],
   ["Made for", "Road and gravel"],
-  ["Sizes", "US 6 to 13"],
+  ["Sizes", "US 4 to 13"],
 ];
 
 type ShoeAdProps = {
@@ -41,7 +41,7 @@ export function ShoeAd({ shoe, onPick }: ShoeAdProps) {
           <ColorDots picked={shoe.color} onPick={onPick} />
         </div>
         <Link
-          href="/shop?type=running#products"
+          href={`/product/apex-${shoe.color.toLowerCase()}`}
           className="pointer-events-auto mt-4 block rounded-full bg-white py-4 text-center text-sm font-medium text-background transition-opacity hover:opacity-80"
         >
           Shop the Apex Runner
