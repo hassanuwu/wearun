@@ -1,4 +1,3 @@
-import { GoogleGenAI } from "@google/genai";
 import { detailsFor, shoeSizes } from "@/data/details";
 import { infoPages } from "@/data/info";
 import { productById, productsFor, typesFor, type Product } from "@/data/products";
@@ -82,36 +81,40 @@ const shape = {
   type: "object",
   properties: {
     text: { type: "string" },
-    products: { type: "array", maxItems: 3, items: { type: "string", enum: products.map(({ id }) => id) } },
+    products: { type: "array", items: { type: "string", enum: products.map(({ id }) => id) } },
     link: { type: "string", enum: ["none", ...links.map(({ href }) => href)] },
   },
   required: ["text", "products", "link"],
+  additionalProperties: false,
 };
 
-const say = (text: string) => [{ type: "text" as const, text }];
-
 export async function askGuide(apiKey: string, question: string, history: Turn[]): Promise<Answer> {
-  const { output_text } = await new GoogleGenAI({ apiKey }).interactions.create(
-    {
-      model: "gemini-3.5-flash-lite", // small, quick and part of the free tier
-      store: false, // Google does not keep the conversation for us, so every question brings the earlier ones along
-      system_instruction: instructions,
-      input: [
+  const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    signal: AbortSignal.timeout(20_000),
+    body: JSON.stringify({
+      model: "openai/gpt-oss-120b", // an open model, part of Groq's free tier
+      // Groq forgets every question, so the earlier ones come along each time.
+      // The instructions stay first and never change: then Groq reuses them and they do not eat up the free limit
+      messages: [
+        { role: "system", content: instructions },
         ...history.flatMap((turn) => [
-          { type: "user_input" as const, content: say(turn.question) },
-          { type: "model_output" as const, content: say(turn.answer) },
+          { role: "user", content: turn.question },
+          { role: "assistant", content: turn.answer },
         ]),
-        { type: "user_input", content: say(question) },
+        { role: "user", content: question },
       ],
-      response_format: { type: "text", mime_type: "application/json", schema: shape },
-      generation_config: { max_output_tokens: 1000 },
-    },
-    { timeout_ms: 20_000, retries: { strategy: "none" } }, // every retry would use up the free limit too
-  );
-  if (!output_text) throw new Error("The AI sent an empty answer");
+      response_format: { type: "json_schema", json_schema: { name: "answer", strict: true, schema: shape } },
+      reasoning_effort: "low",
+      max_completion_tokens: 1000,
+    }),
+  });
+  if (!response.ok) throw new Error(`Groq said ${response.status}: ${await response.text()}`, { cause: response.status });
 
+  const { choices } = await response.json();
   // An AI can make mistakes, so an id or a link we do not know is left out
-  const reply = JSON.parse(output_text) as { text: string; products: string[]; link: string };
+  const reply = JSON.parse(choices[0].message.content) as { text: string; products: string[]; link: string };
   return {
     text: reply.text,
     products: [...new Set(reply.products)].slice(0, 3).flatMap((id) => productById(id) ?? []),

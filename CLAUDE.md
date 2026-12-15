@@ -140,9 +140,9 @@ Musa can change your role at any time by saying so.
   Below that width the two lines open a full screen menu with every page, where the photo follows the mouse (`components/layout/FullMenu.tsx`). Both read `links.ts`.
 - **Going back:** the arrow in front of the logo (`components/layout/BackButton.tsx`), on every page except home. Next.js keeps the last pages, and
   `ScrollCatchUp.tsx` puts their scroll animations back in place at once. An opening animation that should play only once needs its own check, like `hasPlayed` in `StoreHero.tsx`.
-- **Ask (real AI, Google Gemini):** "Ask" in the navbar opens a dark panel (`components/guide/Guide.tsx`). Each question goes to `app/api/ask/route.ts` (limits and errors), then
-  `lib/guide.ts` builds the AI's knowledge from the data files, so new products need no extra work. The key is `GEMINI_API_KEY`: in `.env.local` here and in the Vercel settings for the live site, never in Git.
-  Free tier rules: no visitors from the EU, EEA, Switzerland or UK (the `CLOSED` list in the route), and Google may read the questions (said in the panel and on the privacy page).
+- **Ask (real AI, Groq):** "Ask" in the navbar opens a dark panel (`components/guide/Guide.tsx`). Each question goes to `app/api/ask/route.ts` (limits and errors), then
+  `lib/guide.ts` builds the AI's knowledge from the data files, so new products need no extra work. The key is `GROQ_API_KEY`: in `.env.local` here and in the Vercel settings for the live site, never in Git.
+  Groq's free tier: about 100 questions a day and 8,000 tokens a minute for all visitors together (your real numbers: console.groq.com/settings/limits). If Groq is ever replaced, the privacy page must change too.
   The floating chat bubble was rejected: it covered shop buttons and looked like AI slop. Small phones have no heart in the navbar, Favorites is in the menu there.
 - **Bag and favorites:** saved in the browser (`lib/stored.ts`, `lib/bag.ts`, `lib/favorites.ts`), only the product id, size and count. The drawer is `components/bag/BagDrawer.tsx`,
   the heart opens `/favorites`. The checkout button is off until Stage 5.

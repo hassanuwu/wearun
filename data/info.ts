@@ -123,7 +123,7 @@ export const infoSections: { title: string; pages: InfoPage[] }[] = [
         details: {
           "Bag and favorites": "The products in your bag and your favorites are saved in your own browser. We never receive them. Remove them on the site, or clear your browser data.",
           "What you type": "The words you search for are put in the page address, so they can appear in your browser history and in the host's logs.",
-          "The Ask button": "Your question and the last few before it go through our server to Google Gemini, which writes the answer. We do not save them. Google can use them to improve its products, and people at Google may read them. Please leave out personal details.",
+          "The Ask button": "Your question and the last few before it go through our server to Groq, a company in the United States that runs the AI. We do not save them. Groq normally does not keep them either, but it can store them for up to 30 days to fix errors or stop abuse. Please leave out personal details.",
           Hosting: "The site runs on Vercel. Like any web host, it can process technical data such as your IP address and browser type to deliver the pages and keep them safe.",
           "Tracking and ads": "We add no analytics, no ads and no tracking.",
         },

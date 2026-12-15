@@ -141,7 +141,7 @@ export function Guide() {
               </button>
             </div>
             <p className="mt-3 text-xs text-white/60">
-              Google Gemini writes the answers and they can be wrong. Please leave out personal details.{" "}
+              An AI writes the answers and they can be wrong. Please leave out personal details.{" "}
               <Link href="/info/privacy" onClick={close} className="underline underline-offset-2 hover:text-white">
                 Privacy
               </Link>
