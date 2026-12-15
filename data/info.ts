@@ -45,6 +45,7 @@ export const infoSections: { title: string; pages: InfoPage[] }[] = [
           "Can I buy these shoes?": "No. Wearun is a made-up brand and this store is a portfolio project.",
           "How do I find a product?": "Use the search in the navbar, or pick a type such as Running or Training.",
           "Why does the shoe on the homepage not move?": "It needs 3D graphics. If your browser cannot show them, you see a picture instead.",
+          "Who can I ask?": "The Ask button at the top. An AI answers there, with what is written on this site. It is not a person, and it can be wrong.",
         },
       },
       {
@@ -122,6 +123,7 @@ export const infoSections: { title: string; pages: InfoPage[] }[] = [
         details: {
           "Bag and favorites": "The products in your bag and your favorites are saved in your own browser. We never receive them. Remove them on the site, or clear your browser data.",
           "What you type": "The words you search for are put in the page address, so they can appear in your browser history and in the host's logs.",
+          "The Ask button": "Your question and the last few before it go through our server to Google Gemini, which writes the answer. We do not save them. Google can use them to improve its products, and people at Google may read them. Please leave out personal details.",
           Hosting: "The site runs on Vercel. Like any web host, it can process technical data such as your IP address and browser type to deliver the pages and keep them safe.",
           "Tracking and ads": "We add no analytics, no ads and no tracking.",
         },

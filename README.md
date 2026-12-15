@@ -54,6 +54,12 @@ npm install
 npm run dev
 ```
 
+The Ask guide in the navbar needs a Google Gemini key. Put it in a file called `.env.local`. Everything else works without it.
+
+```
+GEMINI_API_KEY=your-key
+```
+
 Then open [localhost:3000](http://localhost:3000).
 
 ## Where things are

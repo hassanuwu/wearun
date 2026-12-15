@@ -2,18 +2,21 @@
 
 import Link from "next/link";
 import { BagDrawer } from "@/components/bag/BagDrawer";
+import { Guide } from "@/components/guide/Guide";
 import { HeartIcon } from "@/components/ui/HeartIcon";
 import { openBag, useBag } from "@/lib/bag";
 import { useFavorites } from "@/lib/favorites";
 
-// The heart and the bag in the navbar, with how many things are in the bag
+// Ask, the heart and the bag in the navbar, with how many things are in the bag
 export function NavIcons() {
   const { count } = useBag();
   const favorites = useFavorites().length;
 
   return (
     <>
-      <Link href="/favorites" aria-label={`Favorites, ${favorites}`} className="p-2.5">
+      <Guide />
+      {/* Small phones have no room for the heart, there Favorites is in the menu */}
+      <Link href="/favorites" aria-label={`Favorites, ${favorites}`} className="p-2.5 max-[26rem]:hidden">
         <HeartIcon full={favorites > 0} />
       </Link>
       <button

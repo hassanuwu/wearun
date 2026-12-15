@@ -114,6 +114,32 @@ html {
   background: rgb(0 0 0 / 0.6);
 }
 
+/* The Ask panel: words and pictures rise out of a blur, and our W fills up while you wait */
+.reveal {
+  animation: reveal 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.thinking {
+  animation: thinking 1.6s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    translate: 0 0.6rem;
+  }
+}
+@keyframes thinking {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  50% {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
 @keyframes breathe {
   from {
     filter: brightness(0.75);
@@ -180,6 +206,8 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .aura-light,
   .float,
+  .reveal,
+  .thinking,
   .sale-strip {
     animation: none;
   }
