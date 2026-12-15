@@ -18,7 +18,7 @@ export function MegaMenu() {
     <nav
       data-solid={isStore || open ? "" : undefined}
       aria-label="Main"
-      className="hidden h-full text-sm md:flex"
+      className="hidden h-full font-medium lg:flex"
       onMouseLeave={close}
       onKeyDown={(event) => event.key === "Escape" && close()}
       onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && close()}
@@ -32,7 +32,7 @@ export function MegaMenu() {
               href={href}
               onClick={close}
               aria-expanded={group && isOpen}
-              className="flex h-full items-center px-4 underline-offset-8 hover:underline"
+              className="flex h-full items-center px-2 decoration-2 underline-offset-8 hover:underline xl:px-3"
             >
               {label}
             </Link>
@@ -56,7 +56,7 @@ function Panel({ label, href, group, onPick }: PanelProps) {
       .map(({ id, name }) => ({ label: name, href: `${href}#${id}` }));
 
   return (
-    <div className="absolute inset-x-0 top-full flex justify-center gap-10 border-t border-black/10 bg-white px-8 py-10 text-background transition-opacity duration-200 lg:gap-16 starting:opacity-0">
+    <div className="absolute inset-x-0 top-full flex justify-center gap-10 border-t border-black/10 bg-white px-8 py-10 text-sm font-normal text-background transition-opacity duration-200 lg:gap-16 starting:opacity-0">
       <Column
         title="Shop"
         onPick={onPick}

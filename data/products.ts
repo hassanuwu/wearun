@@ -17,6 +17,7 @@ export type Product = {
   type: "Running" | "Everyday" | "Training" | "Glow" | "Accessories";
   groups: Group[];
   price: number;
+  was?: number; // the old price, only for products on sale
   image: string;
 };
 
@@ -34,15 +35,16 @@ const women: Group[] = ["women"];
 const both: Group[] = ["men", "women"];
 
 // To add a color: one line here, and a square picture called name-color.webp in public/images/store
-const models: { name: string; type: Product["type"]; price: number; colors: Record<string, Group[]> }[] = [
+// To put a model on sale: lower the price and write the old one in was
+const models: { name: string; type: Product["type"]; price: number; was?: number; colors: Record<string, Group[]> }[] = [
   { name: "Drift", type: "Running", price: 129, colors: { Graphite: both, Sky: both, Lilac: women, Coral: women, Mint: women } },
   { name: "Glow High", type: "Glow", price: 139, colors: { Black: both, Red: both, Cobalt: men, Pine: men, Sand: women } },
-  { name: "Glow Low", type: "Glow", price: 119, colors: { Violet: both, Rose: women } },
+  { name: "Glow Low", type: "Glow", price: 89, was: 119, colors: { Violet: both, Rose: women } },
   { name: "Court Low", type: "Everyday", price: 119, colors: { White: both, Black: men, Tan: both, Olive: men } },
-  { name: "Retro 74", type: "Everyday", price: 99, colors: { Navy: men, Clay: both, Butter: women, Sage: both, Sky: women } },
+  { name: "Retro 74", type: "Everyday", price: 74, was: 99, colors: { Navy: men, Clay: both, Butter: women, Sage: both, Sky: women } },
   { name: "Form", type: "Training", price: 109, colors: { Black: both, Slate: men, Forest: men, Rose: women } },
   { name: "Night Cap", type: "Accessories", price: 29, colors: { Black: both, White: both, Navy: both, Olive: both } },
-  { name: "Shades", type: "Accessories", price: 59, colors: { Black: both } },
+  { name: "Shades", type: "Accessories", price: 44, was: 59, colors: { Black: both } },
 ];
 
 const products: Product[] = [

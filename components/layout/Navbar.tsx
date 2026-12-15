@@ -2,6 +2,7 @@ import Link from "next/link";
 import { logoPath } from "@/lib/logo";
 import { MegaMenu } from "./MegaMenu";
 import { MobileMenu } from "./MobileMenu";
+import { SearchField } from "./SearchField";
 
 export function Navbar() {
   return (
@@ -18,17 +19,18 @@ export function Navbar() {
 
       <MegaMenu />
 
-      <div className="flex flex-1 justify-end">
-        <button type="button" aria-label="Search" className="p-3">
-          <svg viewBox="0 0 24 24" className="size-5 fill-none stroke-current stroke-[1.5]" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m16 16 5 5" />
+      <div className="flex flex-1 items-center justify-end">
+        <SearchField className="mx-3 hidden h-9 w-32 lg:flex xl:w-42" />
+        {/* shortcut: favorites and the bag do nothing yet, the cart drawer comes with the product pages */}
+        <button type="button" aria-label="Favorites" className="p-2.5">
+          <svg viewBox="0 0 24 24" className="size-6 fill-none stroke-current stroke-[1.5]" aria-hidden="true">
+            <path d="M12 20.5 4.2 12.7a4.9 4.9 0 0 1 0-7 4.9 4.9 0 0 1 7 0l.8.8.8-.8a4.9 4.9 0 0 1 7 0 4.9 4.9 0 0 1 0 7L12 20.5Z" />
           </svg>
         </button>
-        <button type="button" aria-label="Cart" className="p-3">
-          <svg viewBox="0 0 24 24" className="size-5 fill-none stroke-current stroke-[1.5]" aria-hidden="true">
-            <path d="M5 8h14l1 13H4L5 8Z" />
-            <path d="M9 11V6a3 3 0 0 1 6 0v5" />
+        <button type="button" aria-label="Bag" className="p-2.5 lg:-mr-2.5">
+          <svg viewBox="0 0 24 24" className="size-6 fill-none stroke-current stroke-[1.5]" aria-hidden="true">
+            <path d="M3.75 8h16.5v9.5a3 3 0 0 1-3 3H6.75a3 3 0 0 1-3-3V8Z" />
+            <path d="M8 8V6.25a2.5 2.5 0 0 1 2.5-2.5h3a2.5 2.5 0 0 1 2.5 2.5V8" />
           </svg>
         </button>
         <MobileMenu />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Italiana } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { UtilityBar } from "@/components/layout/UtilityBar";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${italiana.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col bg-background font-sans text-foreground">
+        <UtilityBar />
         <div className="navbar">
           <Navbar />
         </div>

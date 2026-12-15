@@ -18,7 +18,14 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
       <div className="mt-3 flex flex-wrap justify-between gap-x-4">
         <h3 className="font-medium">{product.name}</h3>
-        <p>${product.price}</p>
+        <p>
+          ${product.price}{" "}
+          {product.was && (
+            <s className="text-black/60">
+              <span className="sr-only">instead of </span>${product.was}
+            </s>
+          )}
+        </p>
       </div>
       <p className="text-sm text-black/60">{product.color}</p>
     </li>

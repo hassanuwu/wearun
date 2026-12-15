@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { links } from "./links";
+import { SearchField } from "./SearchField";
 
 export function MobileMenu() {
   const menu = useRef<HTMLDivElement>(null);
@@ -13,7 +14,7 @@ export function MobileMenu() {
         type="button"
         aria-label="Open menu"
         popoverTarget="mobile-menu"
-        className="p-3 md:hidden"
+        className="p-3 lg:hidden"
       >
         <svg viewBox="0 0 24 24" className="size-5 stroke-current stroke-[1.5]" aria-hidden="true">
           <path d="M3 8h18M3 16h18" />
@@ -24,7 +25,7 @@ export function MobileMenu() {
         ref={menu}
         id="mobile-menu"
         popover="auto"
-        className="fixed inset-0 h-dvh w-full flex-col bg-background p-4 text-foreground open:flex md:hidden"
+        className="fixed inset-0 h-dvh w-full flex-col overflow-y-auto bg-background p-4 text-foreground open:flex lg:hidden"
       >
         <button
           type="button"
@@ -37,6 +38,8 @@ export function MobileMenu() {
             <path d="m5 5 14 14M19 5 5 19" />
           </svg>
         </button>
+
+        <SearchField className="mx-4 my-4 h-12 shrink-0 px-2" onSearch={() => menu.current?.hidePopover()} />
 
         <nav aria-label="Mobile" className="flex flex-col gap-4 p-4">
           {links.map((link) => (

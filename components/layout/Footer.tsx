@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { typesFor } from "@/data/products";
-import { links } from "./links";
+import { groupLinks, saleLink, typeLinks } from "./links";
 
 export function Footer() {
   const columns = [
-    { title: "Shop", items: links },
-    { title: "Types", items: typesFor().map(({ type, query }) => ({ label: type, href: `/shop${query}#products` })) },
+    { title: "Shop", items: [...groupLinks, { label: "Shop all", href: "/shop" }, saleLink] },
+    { title: "Types", items: typeLinks },
   ];
 
   return (

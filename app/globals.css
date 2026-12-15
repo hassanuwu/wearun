@@ -19,6 +19,10 @@ html {
 .navbar:has([data-solid]) {
   @apply bg-white text-background mix-blend-normal;
 }
+/* Under the gray bar the navbar starts in its own row and sticks to the top once you scroll past the bar */
+.utility-bar + .navbar {
+  @apply sticky;
+}
 
 /* Liquid glass: a drop that bends what is behind it, shines at the rim and slowly changes shape.
    --glow is the color of the chosen shoe */

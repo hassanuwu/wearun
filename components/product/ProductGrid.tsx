@@ -8,17 +8,30 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { GravelMoment, RainMoment } from "./Moments";
 import { ProductCard } from "./ProductCard";
 
-// The filter lives in the address (?type=running), so menu links, sharing and the back button all work
+// The filter and the search live in the address (?type=running, ?q=black), so menu links, sharing and the back button all work
 export function FilteredProducts({ products }: { products: Product[] }) {
-  return <ProductGrid products={products} picked={useSearchParams().get("type")} />;
+  const params = useSearchParams();
+  return <ProductGrid products={products} picked={params.get("type")} search={params.get("q") ?? ""} />;
 }
 
-export function ProductGrid({ products, picked }: { products: Product[]; picked: string | null }) {
-  const types = [...new Set(products.map((product) => product.type))];
-  const current = types.find((type) => type.toLowerCase() === picked); // an unknown type shows everything
-  const shown = products.filter((product) => !current || product.type === current);
+function fits(product: Product, filter: string) {
+  if (filter === "Shoes") return product.type !== "Accessories";
+  if (filter === "Sale") return product.was !== undefined;
+  return product.type === filter;
+}
 
-  const hasMoments = !current || current === "Running"; // the photos show a running shoe
+type ProductGridProps = { products: Product[]; picked: string | null; search?: string };
+
+export function ProductGrid({ products, picked, search = "" }: ProductGridProps) {
+  const filters = ["Shoes", ...new Set(products.map((product) => product.type)), "Sale"];
+  const current = filters.find((filter) => filter.toLowerCase() === picked); // an unknown filter shows everything
+  const words = search.toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = products.filter((product) => {
+    const text = `${product.name} ${product.color} ${product.type} ${fits(product, "Shoes") ? "shoes" : ""}`.toLowerCase();
+    return (!current || fits(product, current)) && words.every((word) => text.includes(word));
+  });
+
+  const hasMoments = words.length === 0 && (!current || current === "Running"); // the photos show a running shoe
   const list = useRef<HTMLUListElement>(null);
 
   // Products below the screen rise in when you reach them. The ones you already see stay put, so nothing flickers
@@ -38,14 +51,15 @@ export function ProductGrid({ products, picked }: { products: Product[]; picked:
         }
       });
     },
-    { dependencies: [current], revertOnUpdate: true },
+    { dependencies: [current, search], revertOnUpdate: true },
   );
 
   return (
     <>
+      {words.length > 0 && <h2 className="mb-4 text-2xl font-medium wrap-anywhere">Results for “{search}”</h2>}
       <div className="flex flex-wrap items-center justify-between gap-x-8">
         <nav aria-label="Filter by type" className="-mx-3 flex flex-wrap text-sm">
-          {[undefined, ...types].map((type) => (
+          {[undefined, ...filters].map((type) => (
             <Link
               key={type ?? "All"}
               href={type ? `?type=${type.toLowerCase()}` : "?"}
@@ -71,6 +85,7 @@ export function ProductGrid({ products, picked }: { products: Product[]; picked:
           </Fragment>
         ))}
       </ul>
+      {shown.length === 0 && <p>Nothing found. Try a color or a name, like “black” or “Drift”.</p>}
     </>
   );
 }

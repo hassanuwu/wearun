@@ -9,13 +9,37 @@ type StorePageProps = {
   group?: Group; // left out on the page that shows everything
 };
 
-// One store page: the title, a photo tile per type, then the products
+// The links next to the title. They pick a filter of the product grid
+const shortcuts = [
+  { label: "Shop All", href: "?#products" },
+  { label: "Shoes", href: "?type=shoes#products" },
+  { label: "Accessories", href: "?type=accessories#products" },
+  { label: "Sale", href: "?type=sale#products" },
+];
+
+// One store page: the sale line, the title, a photo tile per type, then the products
 export function StorePage({ title, group }: StorePageProps) {
   const products = productsFor(group);
 
   return (
-    <main className="flex-1 bg-white px-4 pt-24 pb-24 text-background md:px-8 md:pt-28">
-      <h1 className="font-display text-5xl md:text-6xl">{title}</h1>
+    <main className="flex-1 bg-white px-4 pb-24 text-background md:px-8">
+      <p className="-mx-4 border-b border-black/10 bg-[#f5f5f5] px-4 py-5 text-center text-xs font-medium md:-mx-8">
+        <Link href="/shop?type=sale#products" className="underline underline-offset-2">
+          After Dark Sale: 25% Off Select Styles
+        </Link>
+      </p>
+
+      {/* Three columns on big screens, so the links sit in the middle of the page */}
+      <div className="grid gap-x-8 gap-y-3 pt-10 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
+        <h1 className="text-2xl font-medium">{title}</h1>
+        <nav aria-label={title} className="flex flex-wrap gap-x-6 font-medium lg:gap-x-8">
+          {shortcuts.map(({ label, href }) => (
+            <Link key={label} href={href} className="py-2 hover:opacity-60">
+              {label}
+            </Link>
+          ))}
+        </nav>
+      </div>
 
       <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-5">
         {typesFor(group).map(({ type, photo, query }, index) => (
