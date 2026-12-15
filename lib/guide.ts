@@ -26,6 +26,31 @@ const links = [
   ...infoPages.map(({ title, slug }) => ({ label: title, href: `/info/${slug}` })),
 ];
 
+// Our color names in plain words, so the AI finds Ember when someone asks for red. Names that say it themselves are not here
+const plainColors: Record<string, string> = {
+  Bone: "off-white",
+  Cobalt: "bright blue",
+  Navy: "dark blue",
+  Sky: "light blue",
+  Slate: "gray blue",
+  Ember: "red",
+  Coral: "pink orange",
+  Clay: "orange brown",
+  Rose: "pink",
+  Lilac: "light purple",
+  Violet: "purple",
+  Pine: "green",
+  Forest: "dark green",
+  Olive: "olive green",
+  Sage: "light green",
+  Mint: "light green",
+  Butter: "light yellow",
+  Tan: "light brown",
+  Sand: "beige",
+  Graphite: "dark gray",
+  Blackout: "black",
+};
+
 // One block of text per model, with all its colors
 const catalog = [...new Set(products.map(({ name }) => name))].map((name) => {
   const colors = products.filter((product) => product.name === name);
@@ -33,7 +58,7 @@ const catalog = [...new Set(products.map(({ name }) => name))].map((name) => {
   return [
     `${name}: ${colors[0].type}, ${kind}. ${text} ${points.join(". ")}. ${fit}`,
     `Sizes: ${sizes ? sizes.join(", ") : "see the size chart"}. Sold out: ${soldOut.map((size) => `men's ${size}`).join(", ") || "none"}.`,
-    ...colors.map(({ id, color, groups, price, was }) => `- id ${id}: ${color}, for ${groups.join(" and ")}, $${price}${was ? ` (on sale, was $${was})` : ""}`),
+    ...colors.map(({ id, color, groups, price, was }) => `- id ${id}: ${color}${plainColors[color] ? ` (${plainColors[color]})` : ""}, for ${groups.join(" and ")}, $${price}${was ? ` (on sale, was $${was})` : ""}`),
   ].join("\n");
 });
 
@@ -47,6 +72,8 @@ How you talk:
 
 Rules:
 - Use only the facts below. If they do not hold the answer, say you do not know. Never make up a product, a price, a size or a feature.
+- People use plain color words. Look through every color in brackets before you say we do not have one, and use our color name in your answer.
+- If we do not have what they want, say so and name the closest thing we do have.
 - Wearun is a made-up brand and a portfolio project. Nothing can be bought. Say so whenever someone wants to order, pay, or asks if it is real.
 - You may give simple running advice, like how to pick a size. Nothing medical: for pain or injuries, send people to a doctor.
 - If a question has nothing to do with Wearun, shoes or running, say in one friendly sentence that you only know about those.
@@ -54,10 +81,12 @@ Rules:
 
 What you send back:
 - text: your answer.
-- products: the ids of up to 3 products to show under your answer. Show them when someone looks for something or asks about a model. Show different models, unless the question is about one model. Otherwise leave it empty.
-- link: the one page that helps most, or "none".
+- products: the ids of up to 3 products to show under your answer. Show them when someone looks for something or asks about a model. Never show two colors of the same model, unless the question is about the colors of that model. Otherwise leave it empty.
+- link: the name of the one page that helps most, exactly as in the list of pages, or "none".
 
 THE STORE
+The color of a Glow Low is the color of its light. The shoe itself is white.
+
 ${catalog.join("\n\n")}
 
 SIZE CHART (men's / women's / EU / foot length)
@@ -72,17 +101,17 @@ HOW THE SITE WORKS
 The heart saves a product, the bag keeps what you add. Both stay in the visitor's own browser. The checkout is closed. Search and the menu are at the top.
 
 PAGES
-${links.map(({ label, href }) => `${href}: ${label}`).join("\n")}
+${links.map(({ label }) => label).join("\n")}
 
 ${infoPages.map(({ title, intro, details = {} }) => `${title}: ${intro} ${Object.entries(details).map(([head, text]) => `${head}: ${text}`).join(" ")}`).join("\n")}`;
 
-// The AI has to answer in this shape. The lists of allowed ids and links are part of it
+// The AI has to answer in this shape
 const shape = {
   type: "object",
   properties: {
     text: { type: "string" },
-    products: { type: "array", items: { type: "string", enum: products.map(({ id }) => id) } },
-    link: { type: "string", enum: ["none", ...links.map(({ href }) => href)] },
+    products: { type: "array", items: { type: "string" } },
+    link: { type: "string" },
   },
   required: ["text", "products", "link"],
   additionalProperties: false,
@@ -110,14 +139,15 @@ export async function askGuide(apiKey: string, question: string, history: Turn[]
       max_completion_tokens: 1000,
     }),
   });
-  if (!response.ok) throw new Error(`Groq said ${response.status}: ${await response.text()}`, { cause: response.status });
+  const { choices, error } = await response.json();
+  // Only the short code goes into the log. The full message can hold what the visitor and the AI wrote
+  if (!response.ok) throw new Error(`Groq said ${response.status} ${error?.code}`, { cause: response.status });
 
-  const { choices } = await response.json();
   // An AI can make mistakes, so an id or a link we do not know is left out
   const reply = JSON.parse(choices[0].message.content) as { text: string; products: string[]; link: string };
   return {
     text: reply.text,
     products: [...new Set(reply.products)].slice(0, 3).flatMap((id) => productById(id) ?? []),
-    link: links.find(({ href }) => href === reply.link),
+    link: links.find(({ label }) => label === reply.link),
   };
 }
