@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { productsFor, typesFor } from "@/data/products";
-import { links } from "./links";
+import { RollText } from "@/components/ui/RollText";
+import { links, typeLinks } from "./links";
 
 // The links in the navbar. Men and Women open a wide panel while the mouse or the keyboard is on them
 export function MegaMenu() {
@@ -18,23 +19,25 @@ export function MegaMenu() {
     <nav
       data-solid={isStore || open ? "" : undefined}
       aria-label="Main"
-      className="hidden h-full font-medium lg:flex"
+      className="hidden h-full font-medium md:flex"
       onMouseLeave={close}
       onKeyDown={(event) => event.key === "Escape" && close()}
       onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && close()}
     >
-      {links.map(({ label, href, group }) => {
+      {links.map((link) => {
+        const { label, href, group } = link;
         const isOpen = open === href;
         const enter = () => setOpen(group ? href : null);
         return (
-          <div key={href} onMouseEnter={enter} onFocus={enter}>
+          // The types only fit on wide screens, the full screen menu has them too
+          <div key={href} className={typeLinks.includes(link) ? "hidden xl:block" : ""} onMouseEnter={enter} onFocus={enter}>
             <Link
               href={href}
               onClick={close}
               aria-expanded={group && isOpen}
-              className="flex h-full items-center px-1.5 decoration-2 underline-offset-8 hover:underline xl:px-3"
+              className="group flex h-full items-center px-3 xl:px-2.5"
             >
-              {label}
+              <RollText>{label}</RollText>
             </Link>
             {group && isOpen && <Panel label={label} href={href} group={group} onPick={close} />}
           </div>

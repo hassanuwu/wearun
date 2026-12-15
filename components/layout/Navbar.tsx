@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { logoPath } from "@/lib/logo";
 import { BackButton } from "./BackButton";
+import { FullMenu } from "./FullMenu";
 import { MegaMenu } from "./MegaMenu";
-import { MobileMenu } from "./MobileMenu";
 import { NavIcons } from "./NavIcons";
 import { SearchField } from "./SearchField";
 
@@ -23,9 +23,9 @@ export function Navbar() {
       <MegaMenu />
 
       <div className="flex flex-1 items-center justify-end">
-        <SearchField className="mx-3 hidden h-9 w-42 md:flex lg:mx-1 lg:w-32 xl:mx-3 xl:w-42" />
+        <SearchField className="mx-3 hidden h-9 w-32 min-[52rem]:flex lg:w-42 xl:w-32 2xl:w-42" />
         <NavIcons />
-        <MobileMenu />
+        <FullMenu />
       </div>
     </header>
   );

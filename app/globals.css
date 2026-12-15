@@ -65,6 +65,23 @@ html {
   }
 }
 
+/* The full screen menu fades in and out, the same way as the dialogs below */
+.full-menu {
+  opacity: 0;
+  transition:
+    opacity 0.4s,
+    display 0.4s allow-discrete,
+    overlay 0.4s allow-discrete;
+}
+.full-menu:popover-open {
+  opacity: 1;
+}
+@starting-style {
+  .full-menu:popover-open {
+    opacity: 0;
+  }
+}
+
 /* Dialogs fade or slide in and out. allow-discrete keeps them on screen until the way out is finished */
 .drawer,
 .viewer {
@@ -166,6 +183,7 @@ html {
   .sale-strip {
     animation: none;
   }
+  .full-menu,
   .drawer,
   .viewer {
     transition: none;

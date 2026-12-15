@@ -20,7 +20,7 @@ export function NavIcons() {
         type="button"
         aria-label={`Bag, ${count} ${count === 1 ? "item" : "items"}`}
         onClick={openBag}
-        className="relative cursor-pointer p-2.5 lg:-mr-2.5"
+        className="relative cursor-pointer p-2.5 xl:-mr-2.5"
       >
         <svg viewBox="0 0 24 24" className="size-6 fill-none stroke-current stroke-[1.5]" aria-hidden="true">
           <path d="M3.75 8h16.5v9.5a3 3 0 0 1-3 3H6.75a3 3 0 0 1-3-3V8Z" />
