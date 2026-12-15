@@ -6,6 +6,7 @@ import { Fragment, useRef } from "react";
 import type { Product } from "@/data/products";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { GravelMoment, RainMoment } from "./Moments";
+import { PosterMoment } from "./PosterMoment";
 import { ProductCard } from "./ProductCard";
 
 // The filter and the search live in the address (?type=running, ?q=black), so menu links, sharing and the back button all work
@@ -76,11 +77,12 @@ export function ProductGrid({ products, picked, search = "" }: ProductGridProps)
         </p>
       </div>
       <ul ref={list} className="mt-4 grid grid-cols-2 gap-x-3 gap-y-10 lg:grid-cols-4">
-        {/* Both photos come after full rows: 4 and 12 fit the two and the four column grid */}
+        {/* These come after full rows: 4, 12 and 20 fit the two and the four column grid */}
         {shown.map((product, index) => (
           <Fragment key={product.id}>
             {hasMoments && index === 4 && <RainMoment />}
             {hasMoments && index === 12 && <GravelMoment />}
+            {hasMoments && index === 20 && <PosterMoment />}
             <ProductCard product={product} />
           </Fragment>
         ))}

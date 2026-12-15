@@ -129,7 +129,8 @@ Musa can change your role at any time by saying so.
   photos as tiles. 35 items in 5 types (Running, Glow, Everyday, Training, Accessories) are in `data/products.ts`: one line and one picture in
   `public/images/store` add a color, and the menu, tiles, filter and footer follow.
 - **Big photos between the products (Musa's own pictures of the WR shoe):** `components/product/Moments.tsx`. The rain photo grows from a card to
-  the full screen after 4 products, the gravel photo is a tall tile after 12. They show with the filters All and Running only. Products rise in on scroll (`ProductGrid.tsx`).
+  the full screen after 4 products, the gravel photo is a tall tile after 12. After 20 products Musa's four posters slide onto a pile and spread into a row
+  (`PosterMoment.tsx`, pictures in `public/images/posters`). The photos show with the filters All and Running only, the posters with All. Products rise in on scroll (`ProductGrid.tsx`).
 - **Store header (Musa wanted the layout of a big sneaker store, with our own names):** black bar (`UtilityBar.tsx`, not on the homepage), dark navbar with all types,
   search and icons. Search is `?q=black`, sale is `?type=sale`: a lower price plus `was` in `data/products.ts`.
 - **Product pages (layout of a big sneaker store):** `/product/drift-sky`, one per color, all from `app/product/[slug]/page.tsx`. Texts, sizes, sold out sizes and the
