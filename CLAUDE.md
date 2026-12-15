@@ -132,7 +132,10 @@ Musa can change your role at any time by saying so.
   the full screen after 4 products, the gravel photo is a tall tile after 12. They show with the filters All and Running only. Products rise in on scroll (`ProductGrid.tsx`).
 - **Store header (Musa wanted the layout of a big sneaker store, with our own names):** black bar (`UtilityBar.tsx`, not on the homepage), dark navbar with all types,
   search and icons. Search is `?q=black`, sale is `?type=sale`: a lower price plus `was` in `data/products.ts`.
-  Find a Store, Help, Join Us, Sign In, the heart and the bag do nothing yet.
+  The heart and the bag do nothing yet.
+- **Footer and text pages (layout of a big sneaker store):** `components/layout/Footer.tsx`. Terms, privacy, about, help and the rest are all in
+  `data/info.ts`: one entry there adds the page (`/info/terms`) and its footer link. Join Us and Sign In open the Membership page, there are no accounts.
+  Update the shipping, returns, payment, privacy and cookies texts when the cart, accounts or checkout are built.
 - **Top of the store pages (Musa found the white version too plain):** `components/product/StoreHero.tsx`. The Apex Runner floats in front of the huge page name in a
   glow of its own color (`--aura` in `globals.css`). Men opens in Cobalt, Women in Ember, Shop all in Pine. The color buttons (`ColorDots.tsx`) are shared with the shoe ad. Below it a moving sale line.
 - **Where the store pictures come from:** Drift, Court Low, Retro 74 and Form were made in Higgsfield (Musa approved up to 16 credits, 4 used, the

@@ -12,3 +12,11 @@ export const saleLink: NavLink = { label: "Sale", href: "/shop?type=sale#product
 
 // The row in the middle of the navbar
 export const links = [...groupLinks, ...typeLinks, saleLink];
+
+// In the black bar at the top and again at the top of the footer. The pages are in data/info.ts
+export const serviceLinks: NavLink[] = [
+  { label: "Find a Store", href: "/info/stores" },
+  { label: "Help", href: "/info/help" },
+  { label: "Join Us", href: "/info/membership" },
+  { label: "Sign In", href: "/info/membership" },
+];

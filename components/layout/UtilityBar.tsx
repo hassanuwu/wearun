@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { apex } from "@/lib/lettering";
+import { serviceLinks } from "./links";
 
 // The thin black row above the navbar, on every page except home.
 // It scrolls away while the navbar under it stays (see .utility-bar in globals.css)
@@ -25,13 +26,12 @@ export function UtilityBar() {
         </Link>
       </div>
 
-      {/* shortcut: these do nothing yet, make them links when their pages exist */}
       <ul className="flex divide-x divide-current leading-none">
-        {["Find a Store", "Help", "Join Us", "Sign In"].map((label) => (
+        {serviceLinks.map(({ label, href }) => (
           <li key={label} className="px-3 last:pr-0">
-            <button type="button" className="hover:opacity-60">
+            <Link href={href} className="hover:opacity-60">
               {label}
-            </button>
+            </Link>
           </li>
         ))}
       </ul>
