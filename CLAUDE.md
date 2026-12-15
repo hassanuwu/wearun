@@ -150,6 +150,8 @@ Musa can change your role at any time by saying so.
 - **Where the store pictures come from:** Drift, Court Low, Retro 74 and Form were made in Higgsfield (Musa approved up to 16 credits, 4 used, the
   account has a daily limit), other colors are recolored copies. Glow shoes, Night Cap and Shades are CC0 photos (rawpixel, StockSnap, Flickr), no credit needed.
 - **Still to make in Higgsfield** (1:1 pair on light gray, no logos): trail shoes, slides, boots, then clothing (hoodie, tee, shorts, socks).
+- **Icon, link preview, README:** `app/favicon.ico`, `app/apple-icon.png` and `app/opengraph-image.jpg` are found by Next.js through their names. README pictures are in `docs/`.
+- **Speed (live, 2026-12-15, Lighthouse phone):** home 98, shop 94 to 98, product 99. Many items that appear on scroll share one IntersectionObserver (`ProductGrid.tsx`), not one ScrollTrigger each.
 - **Next:** real side and back photos for the shoes that have only one photo.
 - **Shopify (not decided):** a free development store could hold the products behind this site. Check first that its password page does not block a test checkout.
 - **Also left from Stage 1:** brand story.
