@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Italiana } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import "./globals.css";
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Navbar />
         </div>
         {children}
+        <Footer />
       </body>
     </html>
   );

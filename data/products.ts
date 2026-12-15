@@ -10,45 +10,65 @@ export const apexRunner = [
 export type Group = "men" | "women";
 
 // One card in the store. id is also the name of the picture and the place a menu link jumps to
-export type Shoe = {
+export type Product = {
   id: string;
   name: string;
   color: string;
-  type: "Running" | "Everyday" | "Training";
+  type: "Running" | "Everyday" | "Training" | "Glow" | "Accessories";
   groups: Group[];
   price: number;
   image: string;
 };
 
 // The store shows the types in this order. The photo is for the big tile at the top of the page
-const types: { type: Shoe["type"]; photo: string }[] = [
+const types: { type: Product["type"]; photo: string }[] = [
   { type: "Running", photo: "/images/run/sunset.webp" },
+  { type: "Glow", photo: "/images/run/glow.webp" },
   { type: "Everyday", photo: "/images/run/city-blur.webp" },
   { type: "Training", photo: "/images/run/track.webp" },
+  { type: "Accessories", photo: "/images/run/mountain-road.webp" },
 ];
 
-const shoes: Shoe[] = [
-  ...apexRunner.map(({ color, price }): Shoe => {
+const men: Group[] = ["men"];
+const women: Group[] = ["women"];
+const both: Group[] = ["men", "women"];
+
+// To add a color: one line here, and a square picture called name-color.webp in public/images/store
+const models: { name: string; type: Product["type"]; price: number; colors: Record<string, Group[]> }[] = [
+  { name: "Drift", type: "Running", price: 129, colors: { Graphite: both, Sky: both, Lilac: women, Coral: women, Mint: women } },
+  { name: "Glow High", type: "Glow", price: 139, colors: { Black: both, Red: both, Cobalt: men, Pine: men, Sand: women } },
+  { name: "Glow Low", type: "Glow", price: 119, colors: { Violet: both, Rose: women } },
+  { name: "Court Low", type: "Everyday", price: 119, colors: { White: both, Black: men, Tan: both, Olive: men } },
+  { name: "Retro 74", type: "Everyday", price: 99, colors: { Navy: men, Clay: both, Butter: women, Sage: both, Sky: women } },
+  { name: "Form", type: "Training", price: 109, colors: { Black: both, Slate: men, Forest: men, Rose: women } },
+  { name: "Night Cap", type: "Accessories", price: 29, colors: { Black: both, White: both, Navy: both, Olive: both } },
+  { name: "Shades", type: "Accessories", price: 59, colors: { Black: both } },
+];
+
+const products: Product[] = [
+  ...apexRunner.map(({ color, price }): Product => {
     const id = `apex-${color.toLowerCase()}`;
-    return { id, name: "Apex Runner", color, type: "Running", groups: ["men", "women"], price, image: `/images/${id}.webp` };
+    return { id, name: "Apex Runner", color, type: "Running", groups: both, price, image: `/images/${id}.webp` };
   }),
-  { id: "drift-lilac", name: "Drift", color: "Lilac", type: "Running", groups: ["women"], price: 129, image: "/images/shoes/drift-lilac.webp" },
-  { id: "court-white", name: "Court Low", color: "Warm White", type: "Everyday", groups: ["men"], price: 119, image: "/images/shoes/court-white.webp" },
-  { id: "retro-butter", name: "Retro 74", color: "Butter", type: "Everyday", groups: ["women"], price: 99, image: "/images/shoes/retro-butter.webp" },
-  { id: "form-rose", name: "Form", color: "Rose", type: "Training", groups: ["women"], price: 109, image: "/images/shoes/form-rose.webp" },
+  ...models.flatMap(({ colors, ...model }) =>
+    Object.entries(colors).map(([color, groups]): Product => {
+      const id = `${model.name} ${color}`.toLowerCase().replaceAll(" ", "-");
+      return { ...model, id, color, groups, image: `/images/store/${id}.webp` };
+    }),
+  ),
 ];
 
-// The shoes of one group, in the order of the types list. No group means everything
-export function shoesFor(group?: Group) {
+// The products of one group, in the order of the types list. No group means everything
+export function productsFor(group?: Group) {
   return types.flatMap(({ type }) =>
-    shoes.filter((shoe) => shoe.type === type && (!group || shoe.groups.includes(group))),
+    products.filter((product) => product.type === type && (!group || product.groups.includes(group))),
   );
 }
 
-// The types that have at least one shoe in this group, with the ?type= part of their link
+// The types that have at least one product in this group, with the ?type= part of their link
 export function typesFor(group?: Group) {
-  const own = shoesFor(group);
+  const own = productsFor(group);
   return types
-    .filter(({ type }) => own.some((shoe) => shoe.type === type))
+    .filter(({ type }) => own.some((product) => product.type === type))
     .map(({ type, photo }) => ({ type, photo, query: `?type=${type.toLowerCase()}` }));
 }

@@ -4,5 +4,5 @@ import type { Group } from "@/data/products";
 export const links: { label: string; href: string; group?: Group }[] = [
   { label: "Men", href: "/men", group: "men" },
   { label: "Women", href: "/women", group: "women" },
-  { label: "All shoes", href: "/shop" },
+  { label: "Shop all", href: "/shop" },
 ];

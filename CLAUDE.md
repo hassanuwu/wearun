@@ -126,12 +126,14 @@ Musa can change your role at any time by saying so.
 - **Draft 1** (smoky studio, one shoe) is kept on the branch `draft-1`.
 - **Store (started 2026-12-15, laid out like a big sneaker store):** pages `/men`, `/women`, `/shop` (all use `components/product/StorePage.tsx`),
   a big dropdown menu (`components/layout/MegaMenu.tsx`) and a type filter kept in the address (`?type=running`). White pages, night run
-  photos as tiles. Shoes are in `data/products.ts`: adding one there is enough, the menu, tiles and filter follow.
-- **Shoe photos:** made in Higgsfield (Musa approved up to 16 credits, 4 used, the account has a daily limit). Still to make, 1:1 pair on light gray,
-  no logos: men's charcoal runner, navy runner, moss trail, taupe high-top, black trainer; women's coral racer, sandstone trail, cream platform.
-- **Next:** those 8 photos, product pages with sizes, cart drawer. Cards, search and cart do nothing yet.
+  photos as tiles. 35 items in 5 types (Running, Glow, Everyday, Training, Accessories) are in `data/products.ts`: one line and one picture in
+  `public/images/store` add a color, and the menu, tiles, filter and footer follow.
+- **Where the store pictures come from:** Drift, Court Low, Retro 74 and Form were made in Higgsfield (Musa approved up to 16 credits, 4 used, the
+  account has a daily limit), other colors are recolored copies. Glow shoes, Night Cap and Shades are CC0 photos (rawpixel, StockSnap, Flickr), no credit needed.
+- **Still to make in Higgsfield** (1:1 pair on light gray, no logos): trail shoes, slides, boots, then clothing (hoodie, tee, shorts, socks).
+- **Next:** product pages with sizes, cart drawer. Cards, search and cart do nothing yet.
 - **Shopify (not decided):** a free development store could hold the products behind this site. Check first that its password page does not block a test checkout.
-- **Also left from Stage 1:** brand story, footer.
+- **Also left from Stage 1:** brand story.
 - **Shop photos:** 282 openly licensed photos were collected in a temporary folder, none are in the project. Many are not
   product shots or show real brands, and 150 need a photographer credit. Check each one before using it.
 - **Open:** test on a real phone.

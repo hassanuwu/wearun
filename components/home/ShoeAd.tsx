@@ -54,7 +54,7 @@ export function ShoeAd({ shoe, onPick }: ShoeAdProps) {
           ))}
         </div>
         <Link
-          href="/shop?type=running#shoes"
+          href="/shop?type=running#products"
           className="pointer-events-auto mt-4 block rounded-full bg-white py-4 text-center text-sm font-medium text-background transition-opacity hover:opacity-80"
         >
           Shop the Apex Runner
