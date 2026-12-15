@@ -34,19 +34,25 @@ export function ProductGrid({ products, picked, search = "" }: ProductGridProps)
 
   const hasMoments = words.length === 0 && (!current || current === "Running"); // the photos show a running shoe
   const list = useRef<HTMLUListElement>(null);
+  const seen = useRef(new WeakSet<HTMLElement>()); // cards that are on screen already, so coming back does not hide them again
 
   // Products below the screen rise in when you reach them. The ones you already see stay put, so nothing flickers
   useGSAP(
     () => {
       gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
         const cards = gsap.utils.toArray<HTMLElement>(".product", list.current);
-        for (const card of cards.filter((card) => card.getBoundingClientRect().top > window.innerHeight)) {
+        for (const card of cards.filter((card) => !seen.current.has(card))) {
+          if (card.getBoundingClientRect().top <= window.innerHeight) {
+            seen.current.add(card);
+            continue;
+          }
           gsap.from(card, {
             opacity: 0,
             y: 24,
             duration: 0.9,
             delay: card.offsetLeft / window.innerWidth / 3, // left to right, like a small wave
             ease: "power3.out",
+            onComplete: () => void seen.current.add(card),
             scrollTrigger: { trigger: card, start: "top 92%", once: true },
           });
         }

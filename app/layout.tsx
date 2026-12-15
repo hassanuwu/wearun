@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Italiana } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { ScrollCatchUp } from "@/components/layout/ScrollCatchUp";
 import { UtilityBar } from "@/components/layout/UtilityBar";
 import "./globals.css";
 
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </div>
         {children}
         <Footer />
+        <ScrollCatchUp />
       </body>
     </html>
   );

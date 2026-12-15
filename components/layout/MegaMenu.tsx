@@ -32,7 +32,7 @@ export function MegaMenu() {
               href={href}
               onClick={close}
               aria-expanded={group && isOpen}
-              className="flex h-full items-center px-2 decoration-2 underline-offset-8 hover:underline xl:px-3"
+              className="flex h-full items-center px-1.5 decoration-2 underline-offset-8 hover:underline xl:px-3"
             >
               {label}
             </Link>

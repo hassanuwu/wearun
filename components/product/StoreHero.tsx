@@ -23,18 +23,20 @@ export function StoreHero({ title, group }: { title: string; group?: Group }) {
   const scene = useRef<HTMLElement>(null);
   const [place, setPlace] = useState(() => apexRunner.findIndex(({ color }) => color === firstColor[group ?? "all"]));
   const shoe = apexRunner[place];
+  const hasPlayed = useRef(false); // Next.js keeps this page when you leave, so the opening plays only once
 
   useGSAP(
     (_, contextSafe) => {
       gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
         // 1. The light comes up, the letters rise, the shoe lands
         const name = SplitText.create(".store-title", { type: "chars", mask: "chars" });
-        gsap
-          .timeline({ defaults: { ease: "power3.out" } })
+        const opening = gsap
+          .timeline({ defaults: { ease: "power3.out" }, onComplete: () => void (hasPlayed.current = true) })
           .from(".aura-light", { opacity: 0, scale: 0.4, duration: 1.8 }, 0)
           .from(name.chars, { yPercent: 110, duration: 1.1, stagger: 0.06 }, 0.1)
           .from(".hero-shoe", { opacity: 0, y: -90, rotation: -14, duration: 1.4 }, 0.25)
           .from(".hero-info", { opacity: 0, duration: 1 }, 0.9);
+        if (hasPlayed.current) opening.progress(1);
 
         // 2. Scrolling pulls the layers apart
         gsap

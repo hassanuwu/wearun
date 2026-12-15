@@ -136,6 +136,8 @@ Musa can change your role at any time by saying so.
 - **Product pages (layout of a big sneaker store):** `/product/drift-sky`, one per color, all from `app/product/[slug]/page.tsx`. Texts, sizes, sold out sizes and the
   picture list are in `data/details.ts`: a new model needs an entry there or the build stops. Pictures: `Gallery.tsx` (click = full screen), the rest: `BuyPanel.tsx`.
   Only the Apex Runner has real angles (`public/images/apex`, rendered from our own 3D shoe). The others show one photo and two close views of it.
+- **Going back:** the arrow in front of the logo (`components/layout/BackButton.tsx`), on every page except home. Next.js keeps the last pages, and
+  `ScrollCatchUp.tsx` puts their scroll animations back in place at once. An opening animation that should play only once needs its own check, like `hasPlayed` in `StoreHero.tsx`.
 - **Bag and favorites:** saved in the browser (`lib/stored.ts`, `lib/bag.ts`, `lib/favorites.ts`), only the product id, size and count. The drawer is `components/bag/BagDrawer.tsx`,
   the heart opens `/favorites`. The checkout button is off until Stage 5.
 - **Footer and text pages (layout of a big sneaker store):** `components/layout/Footer.tsx`. Terms, privacy, about, help and the rest are all in
