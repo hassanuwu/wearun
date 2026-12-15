@@ -123,6 +123,9 @@ Musa can change your role at any time by saying so.
   a thin heading bottom left, one small sentence bottom right, the plate is the only color. Text and timing: `data/technology.ts`. Camera shots: `components/three/techStory.ts`.
 - **Shoe ad (built, end of the story):** "Apex Runner" in Italiana behind the shoe, price, color dots, details, shop link:
   `components/home/ShoeAd.tsx`. Fonts: Italiana (`font-display`) for names and headings, Geist for the rest.
+- **Fluid photos (built, end of the homepage, after a video Musa sent):** photos bend like cloth with the scroll speed and swing back, then white liquid covers them
+  and "The next step is yours" leads to the shop. Section and text: `components/home/FluidScene.tsx`. Photo list, bending and liquid: `components/three/FluidCanvas.tsx`.
+  It is a second 3D canvas, but only one of the two draws at a time. Without animations or 3D only the white screen with the links shows.
 - **Draft 1** (smoky studio, one shoe) is kept on the branch `draft-1`.
 - **Store (started 2026-12-15, laid out like a big sneaker store):** pages `/men`, `/women`, `/shop` (all use `components/product/StorePage.tsx`),
   a big dropdown menu (`components/layout/MegaMenu.tsx`) and a type filter kept in the address (`?type=running`). White pages, night run
