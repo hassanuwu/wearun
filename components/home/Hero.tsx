@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { ShopScene } from "@/components/home/ShopScene";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { logoPath } from "@/lib/logo";
 
 // Free photos from Unsplash, stored in public/images/run. Listed from farthest to nearest so near ones cover far ones.
 // depth = how far ahead of the camera a photo waits. push = how far it moves aside to let you through:
@@ -199,10 +200,7 @@ export function Hero() {
               <path
                 className="logo"
                 fillRule="evenodd"
-                d="M-9000-9000H9000V9000H-9000Z
-                   M18 172H235C262 175 278 198 278 225V265L146 430V275C143 220 90 185 18 172Z
-                   M570 37H667L578 155V270L447 432V322L352 442C322 480 280 512 230 512H85C130 495 178 460 208 424L450 112C482 72 520 40 570 37Z
-                   M880 37H975L665 440C632 482 590 512 540 512H395C442 495 485 460 518 420L758 112C790 72 830 38 880 37Z"
+                d={`M-9000-9000H9000V9000H-9000Z ${logoPath}`}
               />
             </g>
           </svg>
