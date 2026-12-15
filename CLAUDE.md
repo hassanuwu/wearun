@@ -114,7 +114,7 @@ Musa can change your role at any time by saying so.
 - **Repo:** https://github.com/hassanuwu/wearun
 - **Live site:** https://wearun.vercel.app (updates on every push to `main`)
 - **Done:** Stage 0 (setup, GitHub, Vercel).
-- **In progress:** Stage 1. Navbar and hero are built (links, search and cart are placeholders).
+- **In progress:** Stage 1 and 2. Navbar, hero and store pages are built (search and cart are placeholders).
 - **Hero (decided: draft 2):** white opening with a W window, a scroll-driven night run through photos, then the shop
   screen: five colors of our own 3D shoe, sliced APEX letters on dark ribbed glass, liquid glass arrow buttons.
   If 3D fails, a picture of the shoe shows instead. Parts of Stages 3 (color switcher) and 4 (3D, scroll story) are done early.
@@ -124,9 +124,14 @@ Musa can change your role at any time by saying so.
 - **Shoe ad (built, end of the story):** "Apex Runner" in Italiana behind the shoe, price, color dots, details, shop link:
   `components/home/ShoeAd.tsx`. Fonts: Italiana (`font-display`) for names and headings, Geist for the rest.
 - **Draft 1** (smoky studio, one shoe) is kept on the branch `draft-1`.
-- **Next (Musa, 2026-12-14):** the main landing page is done, the next step is a Shopify store with men's and women's shoes.
-  Not decided yet: how it connects to this site, and what it costs (the budget is $0, so check that first).
-- **Also left from Stage 1:** featured sneakers, brand story, footer. The shop buttons lead nowhere yet.
+- **Store (started 2026-12-15, laid out like a big sneaker store):** pages `/men`, `/women`, `/shop` (all use `components/product/StorePage.tsx`),
+  a big dropdown menu (`components/layout/MegaMenu.tsx`) and a type filter kept in the address (`?type=running`). White pages, night run
+  photos as tiles. Shoes are in `data/products.ts`: adding one there is enough, the menu, tiles and filter follow.
+- **Shoe photos:** made in Higgsfield (Musa approved up to 16 credits, 4 used, the account has a daily limit). Still to make, 1:1 pair on light gray,
+  no logos: men's charcoal runner, navy runner, moss trail, taupe high-top, black trainer; women's coral racer, sandstone trail, cream platform.
+- **Next:** those 8 photos, product pages with sizes, cart drawer. Cards, search and cart do nothing yet.
+- **Shopify (not decided):** a free development store could hold the products behind this site. Check first that its password page does not block a test checkout.
+- **Also left from Stage 1:** brand story, footer.
 - **Shop photos:** 282 openly licensed photos were collected in a temporary folder, none are in the project. Many are not
   product shots or show real brands, and 150 need a photographer credit. Check each one before using it.
 - **Open:** test on a real phone.

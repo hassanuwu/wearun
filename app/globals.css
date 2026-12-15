@@ -11,6 +11,15 @@ html {
   color-scheme: dark;
 }
 
+/* Difference blending keeps the light navbar readable: it turns dark over light areas */
+.navbar {
+  @apply fixed inset-x-0 top-0 z-40 mix-blend-difference;
+}
+/* Plain white on the store pages and while the big menu is open, because blending would mess up the photos */
+.navbar:has([data-solid]) {
+  @apply bg-white text-background mix-blend-normal;
+}
+
 /* Liquid glass: a drop that bends what is behind it, shines at the rim and slowly changes shape.
    --glow is the color of the chosen shoe */
 .liquid {

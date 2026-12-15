@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { LiquidButton } from "@/components/home/LiquidButton";
 import { ShoeAd } from "@/components/home/ShoeAd";
@@ -104,12 +105,12 @@ export function ShopScene() {
               {shoe.color} / ${shoe.price}
             </p>
           </div>
-          <a
-            href="#collection"
+          <Link
+            href="/shop?type=running#shoes"
             className="rounded-2xl bg-white px-4 py-3 text-sm font-medium whitespace-nowrap md:px-5 text-background transition-opacity hover:opacity-80"
           >
             Shop now
-          </a>
+          </Link>
         </div>
       </div>
 

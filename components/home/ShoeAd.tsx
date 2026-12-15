@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { apexRunner } from "@/data/products";
 
 const details = [
@@ -52,12 +53,12 @@ export function ShoeAd({ shoe, onPick }: ShoeAdProps) {
             </button>
           ))}
         </div>
-        <a
-          href="#collection"
+        <Link
+          href="/shop?type=running#shoes"
           className="pointer-events-auto mt-4 block rounded-full bg-white py-4 text-center text-sm font-medium text-background transition-opacity hover:opacity-80"
         >
           Shop the Apex Runner
-        </a>
+        </Link>
         <p className="mt-3 text-center text-sm text-white/60">Free delivery, 30 day returns</p>
       </div>
     </div>

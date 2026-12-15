@@ -1,13 +1,6 @@
 import Link from "next/link";
+import { MegaMenu } from "./MegaMenu";
 import { MobileMenu } from "./MobileMenu";
-
-// shortcut: placeholder links, switch to real routes when those pages exist (Stage 2)
-const links = [
-  { label: "Men", href: "#men" },
-  { label: "Women", href: "#women" },
-  { label: "Collection", href: "#collection" },
-  { label: "Story", href: "#story" },
-];
 
 export function Navbar() {
   return (
@@ -18,17 +11,7 @@ export function Navbar() {
         </Link>
       </div>
 
-      <nav aria-label="Main" className="hidden gap-8 text-sm md:flex">
-        {links.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            className="text-foreground/70 transition-colors hover:text-foreground"
-          >
-            {link.label}
-          </a>
-        ))}
-      </nav>
+      <MegaMenu />
 
       <div className="flex flex-1 justify-end">
         <button type="button" aria-label="Search" className="p-3">
@@ -43,7 +26,7 @@ export function Navbar() {
             <path d="M9 11V6a3 3 0 0 1 6 0v5" />
           </svg>
         </button>
-        <MobileMenu links={links} />
+        <MobileMenu />
       </div>
     </header>
   );

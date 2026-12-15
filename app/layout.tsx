@@ -24,8 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${italiana.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col bg-background font-sans text-foreground">
-        {/* Difference blending keeps the white navbar readable: it turns dark over light areas */}
-        <div className="fixed inset-x-0 top-0 z-40 mix-blend-difference">
+        <div className="navbar">
           <Navbar />
         </div>
         {children}

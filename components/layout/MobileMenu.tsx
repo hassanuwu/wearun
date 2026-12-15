@@ -1,12 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
+import { links } from "./links";
 
-type MobileMenuProps = {
-  links: { label: string; href: string }[];
-};
-
-export function MobileMenu({ links }: MobileMenuProps) {
+export function MobileMenu() {
   const menu = useRef<HTMLDivElement>(null);
 
   return (
@@ -42,14 +40,14 @@ export function MobileMenu({ links }: MobileMenuProps) {
 
         <nav aria-label="Mobile" className="flex flex-col gap-4 p-4">
           {links.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               onClick={() => menu.current?.hidePopover()}
               className="text-4xl font-bold tracking-tighter"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
       </div>
