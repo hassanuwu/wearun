@@ -18,7 +18,9 @@ const italiana = Italiana({
   subsets: ["latin"],
 });
 
+// The picture for shared links is opengraph-image.jpg in this folder. metadataBase makes its address complete
 export const metadata: Metadata = {
+  metadataBase: new URL("https://wearun.vercel.app"),
   title: "Wearun",
   description: "Wearun, a fictional premium sneaker brand.",
 };
