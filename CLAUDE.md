@@ -128,6 +128,8 @@ Musa can change your role at any time by saying so.
   a big dropdown menu (`components/layout/MegaMenu.tsx`) and a type filter kept in the address (`?type=running`). White pages, night run
   photos as tiles. 35 items in 5 types (Running, Glow, Everyday, Training, Accessories) are in `data/products.ts`: one line and one picture in
   `public/images/store` add a color, and the menu, tiles, filter and footer follow.
+- **Big photos between the products (Musa's own pictures of the WR shoe):** `components/product/Moments.tsx`. The rain photo grows from a card to
+  the full screen after 4 products, the gravel photo is a tall tile after 12. They show with the filters All and Running only. Products rise in on scroll (`ProductGrid.tsx`).
 - **Where the store pictures come from:** Drift, Court Low, Retro 74 and Form were made in Higgsfield (Musa approved up to 16 credits, 4 used, the
   account has a daily limit), other colors are recolored copies. Glow shoes, Night Cap and Shades are CC0 photos (rawpixel, StockSnap, Flickr), no credit needed.
 - **Still to make in Higgsfield** (1:1 pair on light gray, no logos): trail shoes, slides, boots, then clothing (hoodie, tee, shorts, socks).

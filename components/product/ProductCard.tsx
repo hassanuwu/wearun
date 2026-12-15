@@ -6,7 +6,7 @@ export function ProductCard({ product }: { product: Product }) {
   const isCutout = product.image.startsWith("/images/apex"); // these have no background, so they need air around them
 
   return (
-    <li id={product.id} className="group scroll-mt-24">
+    <li id={product.id} className="product group scroll-mt-24">
       <div className="relative aspect-square overflow-hidden bg-[#efefef]">
         <Image
           src={product.image}
